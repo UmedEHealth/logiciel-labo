@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport d'Analyses Médicales</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --umed-blue: #3498db;
+            --umed-dark-blue: #2980b9;
+            --umed-light-blue: #ebf5fb;
+        }            
+
+        
+        body {
+            background-color: var(--umed-light-blue);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }            
+
+        
+            
+
+
+            
+
+
+            
+
+        
+        .report-container {
+            background-color: white;
+            padding: 20px;
+            margin: 0;
+            max-width: 100%;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+        
+        @media screen {
+            .report-container {
+                max-width: 100%;
+                margin: 0;
+            }
+        }            
+
+        .report-header {
+            margin-bottom: 20px;
+        }            
+
+        .lab-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .lab-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .lab-logo {
+            width: 60px;
+            height: 60px;
+            margin-right: 15px;
+        }
+
+        .lab-details h1 {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 0;
+            color: #000;
+        }
+
+        .lab-details p {
+            font-size: 10px;
+            margin: 2px 0;
+            color: #666;
+        }
+
+        .lab-right {
+            text-align: right;
+            font-size: 11px;
+            align-self: flex-start;
+            line-height: 1.2;
+        }
+        
+        .lab-right p {
+            margin: 2px 0;
+        }
+
+        .lab-right h2 {
+            font-size: 16px;
+            margin: 0 0 5px 0;
+        }
+
+        .lab-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .patient-info {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 11px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .patient-left p, .patient-right p {
+            margin: 3px 0;
+            line-height: 1.2;
+        }
+
+        .section-header {
+            background-color: #d3d3d3;
+            padding: 8px 15px;
+            margin: 20px 0 10px 0;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .simple-section {
+            margin: 15px 0;
+            font-size: 11px;
+        }
+
+        .simple-section h4 {
+            font-size: 12px;
+            font-weight: bold;
+            margin: 10px 0 5px 0;
+            text-transform: uppercase;
+        }
+
+        .simple-section p {
+            margin: 3px 0;
+            line-height: 1.3;
+        }
+
+        .signature-area {
+            text-align: right;
+            margin-top: 30px;
+            font-size: 10px;
+        }            
+
+        
+        .section-title {
+            color: var(--umed-dark-blue);
+            border-bottom: 2px solid var(--umed-blue);
+            padding-bottom: 12px;
+            margin: 35px 0 20px 0;
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }            
+
+        
+        .subsection-title {
+            color: var(--umed-dark-blue);
+            margin: 15px 0 0 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 8px 15px;
+            border-radius: 5px;
+            border-left: 4px solid var(--umed-blue);
+        }            
+
+        
+        .accordion-button {
+            color: var(--umed-dark-blue);
+            font-weight: 600;
+            background-color: var(--umed-light-blue);
+        }            
+
+        
+        .accordion-button:not(.collapsed) {
+            color: var(--umed-dark-blue);
+            font-weight: 600;
+            background-color: var(--umed-light-blue);
+        }            
+
+        
+        .analysis-section h4, .analysis-section h5 {
+            color: var(--umed-dark-blue);
+            font-weight: 600;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }            
+
+        
+        .data-row {
+            margin-bottom: 8px;
+        }            
+
+        
+        .data-label {
+            font-weight: 500;
+            color: #495057;
+        }            
+
+        
+        .data-value {
+            font-weight: 400;
+        }            
+
+        
+        .normal-value {
+            color: #28a745;
+        }            
+
+        
+        .abnormal-value {
+            color: #dc3545;
+        }            
+
+        
+        .report-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }            
+
+        
+        .image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            margin: 10px 0;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+        }            
+
+        
+        @media print {
+            body {
+                background-color: white;
+                margin: 0 !important;
+                padding: 0 !important;
+            }            
+
+            
+            .report-container {
+                box-shadow: none;
+                margin: 0 !important;
+                padding: 5mm 8mm !important;
+                max-width: 100% !important;
+                width: 100% !important;
+            }            
+
+            
+            .no-print {
+                display: none !important;
+            }
+            
+            .container-fluid, .container {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            
+            @page {
+                size: A4;
+                margin: 5mm 5mm 15mm 5mm; /* Augmenter la marge du bas pour le pied de page */
+                
+                @bottom-right {
+                    content: "Page " counter(page) " sur " counter(pages);
+                    font-size: 9px;
+                    color: #666;
+                }
+            }
+            
+            /* Masquer le numéro de page HTML lors de l'impression */
+            #page-info {
+                display: none !important;
+            }
+            
+            /* Optimiser l'utilisation de l'espace */
+            .lab-details h1 {
+                font-size: 13px !important;
+            }
+            
+            .lab-details p, .lab-right p {
+                font-size: 9px !important;
+                margin: 1px 0 !important;
+            }
+            
+            .section-header {
+                padding: 6px 10px !important;
+                margin: 15px 0 8px 0 !important;
+                font-size: 11px !important;
+            }
+            
+            table {
+                font-size: 9px !important;
+            }
+            
+            .simple-section p {
+                margin: 2px 0 !important;
+                line-height: 1.2 !important;
+            }
+            
+            /* Ajuster la zone de signature */
+            .signature-area {
+                margin-top: 20px !important;
+                page-break-inside: avoid;
+            }
+
+        }            
+
+    </style>
+</head>
+<body>
+    <!-- Boutons d'action -->
+    <div class="no-print" style="text-align: center; padding: 10px;">
+        <button class="btn btn-outline-primary me-2" onclick="window.print()">Imprimer</button>
+        <a href="index.html" class="btn btn-outline-secondary">Retour</a>
+    </div>
+
+    <div class="container-fluid px-0">
+        <div class="report-container">
+            <div class="report-header">
+                <div class="lab-info">
+                    <div class="lab-left">
+                        <div class="lab-logo">
+                            <img src="LOGO UMED.jpg" alt="UMED" style="width: 60px; height: auto;">
+                        </div>
+                        <div class="lab-details">
+                            <h1>LABORATOIRE UMED - ANALYSES</h1>
+                            <p>Autorisation AM 923 8100 247 - FINESSE 92 002 556 3</p>
+                            <p>Riviera Mbadon, Avenue Jean Malan, Abidjan</p>
+                            <p>Téléphone : 07 87 32 75 86 - labo-umed@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="lab-right">
+                        <p><strong>Mme/M. <span id="patient-nom-2">-</span> <span id="patient-prenom-2">-</span></strong></p>
+                        <p><span id="patient-adresse">Adresse non renseignée</span></p>
+                        <br>
+                        <p><strong>DEMANDE <span id="reference">-</span></strong></p>
+                        <p><strong>Prescrit par <span id="prescripteur">Dr UMED</span></strong></p>
+                        <p>Prélevé le <span id="date-prelevement">-</span> à <span id="heure-prelevement">-</span> au laboratoire</p>
+                        <p>Édité le <span id="report-date">-</span> - Compte-rendu complet</p>
+                        <div id="notes-supplementaires-row" style="display: none;">
+                            <p><strong>Notes supplémentaires :</strong></p>
+                            <p><span id="notes-supplementaires">-</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; font-weight: bold; margin: 15px 0; font-size: 14px;">ANALYSES BIOLOGIQUES</p>
+            </div>
+
+            <!-- Informations Patient -->
+            <div class="patient-info">
+                <div class="patient-left">
+                    <p><strong>Nom et prénom utilisés :</strong> <span id="patient-nom">-</span> <span id="patient-prenom">-</span></p>
+                    <p><strong>Date de naissance :</strong> <span id="patient-dob">-</span> (<span id="patient-age">-</span> ans) <strong>Sexe :</strong> <span id="patient-sexe">-</span></p>
+                    <p><strong>Matricule INS :</strong> Indisponible</p>
+                    <p><strong>Type d'échantillon :</strong> <span id="type-echantillon">-</span></p>
+                </div>
+            </div>
+
+            <!-- Analyses demandées -->
+            <div class="simple-section" id="hematologie-container" style="display: none;">
+                <h4>Analyses demandées :</h4>
+                <div id="analyses-demandees">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Parasitologie -->
+            <div class="simple-section" id="parasitologie-section" style="display: none;">
+                <p><strong>Parasitologie - Paludisme :</strong> <span id="palu-result">-</span> 
+                <span id="palu-comments" style="display: none;"> - <span></span></span>
+                <span id="palu-image-container" style="display: none;">
+                    <img id="palu-image-preview" style="max-width: 50px; max-height: 50px; cursor: pointer;" onclick="showImageModal(this.src, 'Image Paludisme')" title="Cliquez pour agrandir">
+                </span></p>
+            </div>
+            
+            <!-- Immuno-Hématologie -->
+            <div class="simple-section" id="immuno-hematologie-section" style="display: none;">
+                <p><strong>Immuno-Hématologie - Groupe Sanguin :</strong> <span id="groupe-sanguin-result">-</span> 
+                <span id="groupe-sanguin-comments" style="display: none;"> - <span></span></span>
+                <span id="groupe-sanguin-image-container" style="display: none;">
+                    <img id="groupe-sanguin-image-preview" style="max-width: 50px; max-height: 50px; cursor: pointer;" onclick="showImageModal(this.src, 'Image Groupe Sanguin')" title="Cliquez pour agrandir">
+                </span></p>
+            </div>
+            
+            <!-- Sérologie Infectieuse -->
+            <div class="simple-section" id="serologie-section" style="display: none;">
+                <p><strong>Sérologie Infectieuse - HIV :</strong> <span id="hiv-result">-</span> 
+                <span id="hiv-comments" style="display: none;"> - <span></span></span>
+                <span id="hiv-image-container" style="display: none;">
+                    <img id="hiv-image-preview" style="max-width: 50px; max-height: 50px; cursor: pointer;" onclick="showImageModal(this.src, 'Image HIV')" title="Cliquez pour agrandir">
+                </span></p>
+            </div>
+
+            <!-- Bilan Sanguin -->
+            <div id="bilan-sanguin-section" style="display: none;">
+            <div class="section-header">HÉMATOLOGIE</div>
+            <p style="font-size: 10px; margin: 5px 0;">Nature de l'échantillon : <span id="nature-echantillon-hematologie">-</span></p>
+            
+            <div class="simple-section">
+                <h4 id="hemogramme-title" style="text-align: center; margin-bottom: 2px;">HÉMOGRAMME</h4>
+                <p id="hemogramme-subtitle1" style="font-size: 9px; font-style: italic; text-align: center; margin: 0 0 5px 0;"><em>(Numération Formule Sanguine - NFS)</em></p>
+                <p id="hemogramme-subtitle2" style="font-size: 9px; font-style: italic; text-align: center; margin: 0 0 10px 0;"><em>Spectrophotométrie</em></p>
+                
+                <table id="hemogramme-table" style="width: 100%; font-size: 10px; border-collapse: collapse; margin: 10px 0; border: 1px solid #000;">
+                    <thead>
+                        <tr>
+                            <th style="padding: 6px; border: 1px solid #000; text-align: center; font-weight: bold;">Résultats</th>
+                            <th style="padding: 4px; border: 1px solid #000; text-align: center; font-weight: normal; font-style: italic; font-size: 9px;">Nouveaux<br/>nés</th>
+                            <th style="padding: 4px; border: 1px solid #000; text-align: center; font-weight: normal; font-style: italic; font-size: 9px;">Enfants<br/>(- de 5 ans)</th>
+                            <th style="padding: 4px; border: 1px solid #000; text-align: center; font-weight: normal; font-style: italic; font-size: 9px;">Enfants<br/>(5 à 15 ans)</th>
+                            <th style="padding: 4px; border: 1px solid #000; text-align: center; font-weight: normal; font-style: italic; font-size: 9px;">Hommes<br/>Femmes</th>
+                            <th style="padding: 4px; border: 1px solid #000; text-align: center; font-weight: normal; font-style: italic; font-size: 9px;">Unités</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="leucocytes-row">
+                            <td style="padding: 4px; border: 1px solid #000;">Leucocytes (<em>Globules blancs</em>) <span id="leucocytes-value" style="font-weight: bold; float: right;">-</span></td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-size: 9px;">15 – 25</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-size: 9px;">5 – 13</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-size: 9px;">4 – 11</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-size: 9px;">4 – 10</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-size: 9px;">giga/L</td>
+                        </tr>
+                        <tr id="globules-rouges-row">
+                            <td style="padding: 4px; border: 1px solid #000;">Erythrocytes (<em>Globules rouges</em>) <span id="globules-rouges-value" style="font-weight: bold; float: right;">-</span></td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">5 – 6,2</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">3,6 – 5</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">4 – 5,4</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">4,5 – 6</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">téra/L</td>
+                        </tr>
+                        <tr id="hemoglobine-row">
+                            <td style="padding: 4px; border: 1px solid #000;">Hémoglobine <span id="hemoglobine-value" style="font-weight: bold; float: right;">-</span></td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">14 – 20</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">11 – 14</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">12 – 15</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">12 – 18</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">g/dL</td>
+                        </tr>
+                        <tr id="hematocrite-row">
+                            <td style="padding: 4px; border: 1px solid #000;">Hématocrite <span id="hematocrite-value" style="font-weight: bold; float: right;">-</span></td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">44 – 62</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">36 – 44</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">37 – 45</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">40 – 54</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">%</td>
+                        </tr>
+                        <tr id="vgm-row">
+                            <td style="padding: 4px; border: 1px solid #000;">VGM <span id="vgm-value" style="font-weight: bold; float: right;">-</span></td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">100 – 120</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">70 – 86</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">77 – 91</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">82 – 98</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">fL</td>
+                        </tr>
+                        <tr id="tcmh-row">
+                            <td style="padding: 4px; border: 1px solid #000;">TCMH <span id="tcmh-value" style="font-weight: bold; float: right;">-</span></td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">34 – 38</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">23 – 31</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">24 – 30</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">27 – 32</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">pg</td>
+                        </tr>
+                        <tr id="ccmh-row">
+                            <td style="padding: 4px; border: 1px solid #000;">CCMH <span id="ccmh-value" style="font-weight: bold; float: right;">-</span></td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">32 – 36</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">32 – 36</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">32 – 36</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">32 – 36</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">g/dL</td>
+                        </tr>
+                        <tr id="plaquettes-row">
+                            <td style="padding: 4px; border: 1px solid #000;">Plaquettes <span id="plaquettes-value" style="font-weight: bold; float: right;">-</span></td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">150 - 400</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">150 - 400</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">150 - 400</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">150 - 400</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">giga/L</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h5 id="formule-leucocytaire-title" style="font-weight: bold; margin: 15px 0 5px 0; font-size: 11px;">Formule Leucocytaire</h5>
+                <table id="formule-leucocytaire-table" style="width: 100%; font-size: 10px; border-collapse: collapse; margin: 10px 0; border: 1px solid #000;">
+                    <tbody>
+                        <tr id="pnn-formule-row">
+                            <td style="padding: 4px; border: 1px solid #000;">Polynucléaires neutrophiles <span style="float: right;"><span id="pnn-value" style="font-weight: bold;">-</span><span id="pnn-percent-text"> %</span><span id="pnn-soit-text"> soit </span><span id="pnn-count">-</span></span></td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">6000 – 26000</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">1500 – 8500</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">1800 – 7500</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">1800 – 7500</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">giga/L</td>
+                        </tr>
+                        <tr id="pne-formule-row">
+                            <td style="padding: 4px; border: 1px solid #000;">Polynucléaires éosinophiles <span style="float: right;"><span id="pne-value" style="font-weight: bold;">-</span><span id="pne-percent-text"> %</span><span id="pne-soit-text"> soit </span><span id="pne-count">-</span></span></td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">200 – 850</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">20 – 650</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">40 – 800</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">40 – 800</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">giga/L</td>
+                        </tr>
+                        <tr id="pnb-formule-row">
+                            <td style="padding: 4px; border: 1px solid #000;">Polynucléaires basophiles <span style="float: right;"><span id="pnb-value" style="font-weight: bold;">-</span><span id="pnb-percent-text"> %</span><span id="pnb-soit-text"> soit </span><span id="pnb-count">-</span></span></td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">0 – 640</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">0 – 200</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">0 – 200</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">0 – 200</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">giga/L</td>
+                        </tr>
+                        <tr id="lymphocytes-formule-row">
+                            <td style="padding: 4px; border: 1px solid #000;">Lymphocytes <span style="float: right;"><span id="lymphocytes-value" style="font-weight: bold;">-</span><span id="lymphocytes-percent-text"> %</span><span id="lymphocytes-soit-text"> soit </span><span id="lymphocytes-count">-</span></span></td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">2000 – 11000</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">2000 – 8000</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">1500 – 4000</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">1500 – 4000</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">giga/L</td>
+                        </tr>
+                        <tr id="monocytes-formule-row">
+                            <td style="padding: 4px; border: 1px solid #000;">Monocytes <span style="float: right;"><span id="monocytes-value" style="font-weight: bold;">-</span><span id="monocytes-percent-text"> %</span><span id="monocytes-soit-text"> soit </span><span id="monocytes-count">-</span></span></td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">400 -3100</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">0 - 800</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">200 - 1000</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">200 - 1000</td>
+                            <td style="padding: 4px; border: 1px solid #000; text-align: center; font-style: italic; font-size: 9px;">giga/L</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: 15px;">
+                    <p style="font-size: 11px;"><strong>COMMENTAIRE :</strong> <span id="hematologie-comments">-</span></p>
+                </div>
+            </div>
+            </div>
+            
+            <!-- Biochimie -->
+            <div id="biochimie-section" style="display: none;">
+            <div class="section-header">BIOCHIMIE</div>
+            <p style="font-size: 10px; margin: 5px 0;">Nature de l'échantillon : <span id="nature-echantillon-biochimie">-</span> - Spectrophotométrie</p>
+            
+            <div class="simple-section">
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse; margin: 10px 0; border: 1px solid #ddd;">
+                    <thead>
+                        <tr style="background: #f8f9fa;">
+                            <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Paramètre</th>
+                            <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Résultat</th>
+                            <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Unité</th>
+                            <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Valeurs de référence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="glycemie-row">
+                            <td style="padding: 5px; border: 1px solid #ddd;"><strong>Glycémie</strong></td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;" id="glycemie-value">-</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">g/L</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">(0.70-1.00)</td>
+                        </tr>
+                        <tr id="uree-row">
+                            <td style="padding: 5px; border: 1px solid #ddd;"><strong>Urée</strong></td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;" id="uree-value">-</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">g/L</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">(0.15-0.45)</td>
+                        </tr>
+                        <tr id="creatinine-row">
+                            <td style="padding: 5px; border: 1px solid #ddd;"><strong>Créatinine</strong></td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;" id="creatinine-value">-</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">mg/L</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">(H:7-13, F:5-12)</td>
+                        </tr>
+                        <tr id="asat-row">
+                            <td style="padding: 5px; border: 1px solid #ddd;"><strong>ASAT</strong></td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;" id="asat-value">-</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">UI/L</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">(H:&lt;45, F:&lt;35)</td>
+                        </tr>
+                        <tr id="alat-row">
+                            <td style="padding: 5px; border: 1px solid #ddd;"><strong>ALAT</strong></td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;" id="alat-value">-</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">UI/L</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">(H:&lt;45, F:&lt;35)</td>
+                        </tr>
+                        <tr id="ggt-row">
+                            <td style="padding: 5px; border: 1px solid #ddd;"><strong>GGT</strong></td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;" id="ggt-value">-</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">UI/L</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">(H:&lt;55, F:&lt;38)</td>
+                        </tr>
+                        <tr id="cholesterol-row">
+                            <td style="padding: 5px; border: 1px solid #ddd;"><strong>Cholestérol</strong></td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;" id="cholesterol-value">-</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">g/L</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">(&lt;2.0)</td>
+                        </tr>
+                        <tr id="triglycerides-row">
+                            <td style="padding: 5px; border: 1px solid #ddd;"><strong>Triglycérides</strong></td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;" id="triglycerides-value">-</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">g/L</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">(0.4-1.7)</td>
+                        </tr>
+                        <tr id="hdl-row">
+                            <td style="padding: 5px; border: 1px solid #ddd;"><strong>HDL Cholestérol</strong></td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;" id="hdl-value">-</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">g/L</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">(&gt;0.60)</td>
+                        </tr>
+                        <tr id="ldl-row">
+                            <td style="padding: 5px; border: 1px solid #ddd;"><strong>LDL Cholestérol</strong></td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;" id="ldl-value">-</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">g/L</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">(&lt;1.0)</td>
+                        </tr>
+                        <tr id="acide-urique-row">
+                            <td style="padding: 5px; border: 1px solid #ddd;"><strong>Acide Urique</strong></td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;" id="acide-urique-value">-</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">mg/L</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">(H:30-70, F:25-60)</td>
+                        </tr>
+                        <tr id="crp-row">
+                            <td style="padding: 5px; border: 1px solid #ddd;"><strong>CRP</strong></td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;" id="crp-value">-</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">mg/L</td>
+                            <td style="padding: 5px; border: 1px solid #ddd; text-align: center;">(&lt;5)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: 15px;">
+                    <p style="font-size: 11px;"><strong>Commentaires Biochimie :</strong> <span id="biochimie-comments">-</span></p>
+                </div>
+            </div>
+            </div>
+
+            <!-- Signature simple -->
+            <div class="signature-area">
+                <p>Validé par Dr Ousmane SOUMAHORO</p>
+                <p style="margin-top: 30px; font-size: 10px;" id="page-info">Page 1 sur 1</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour affichage des images -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="imageModalLabel">Aperçu de l'image</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="modalImage" class="img-fluid" style="max-width: 100%; max-height: 70vh;" alt="Image agrandie">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fonction pour afficher l'image dans une modal
+        function showImageModal(imageSrc, imageTitle) {
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('imageModalLabel');
+            
+            modalImage.src = imageSrc;
+            modalTitle.textContent = imageTitle;
+            
+            const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+            imageModal.show();
+        }
+
+        // Fonction pour récupérer les données du localStorage
+        function getFormData() {
+            // Récupérer les données du localStorage
+            const rawData = localStorage.getItem('formData');
+            console.log('Données brutes du localStorage:', rawData);
+            
+            const formData = rawData ? JSON.parse(rawData) : {};
+            console.log('Données parsées:', formData);
+            console.log('Nom du patient:', formData.nom);
+            console.log('Prénom du patient:', formData.prenom);
+            
+            return formData;
+        }            
+
+
+        // Fonction pour mettre à jour les analyses demandées
+        function updateHematologieTable(formData) {
+            const container = document.getElementById('analyses-demandees');
+            const section = document.getElementById('hematologie-container');
+            if (!container) return;
+            
+            let content = '';
+            let hasAnalyses = false;
+            
+            // Définir les analyses possibles
+            const analyses = [
+                { key: 'nfs', name: 'NFS (Numération Formule Sanguine)', observationsKey: 'nfsObservations' },
+                { key: 'vs', name: 'VS (Vitesse de Sédimentation)', observationsKey: 'vsObservations' },
+                { key: 'coagulation', name: 'Bilan de Coagulation', observationsKey: 'coagulationObservations' }
+            ];
+            
+            // Ajouter chaque analyse cochée
+            analyses.forEach(analyse => {
+                if (formData[analyse.key]) {
+                    hasAnalyses = true;
+                    const observations = formData[analyse.observationsKey] ? ` - ${formData[analyse.observationsKey]}` : '';
+                    content += `<p><strong>${analyse.name}</strong> : Demandée${observations}</p>`;
+                }
+            });
+            
+            // Afficher ou masquer la section
+            if (hasAnalyses) {
+                container.innerHTML = content;
+                section.style.display = 'block';
+            } else {
+                section.style.display = 'none';
+            }
+        }
+
+        // Fonction pour remplir le rapport avec les données
+        function fillReport() {
+            const formData = getFormData();
+            
+            // Date du rapport et référence
+            document.getElementById('report-date').textContent = new Date().toLocaleDateString('fr-FR');
+            document.getElementById('reference').textContent = 'UMED-' + Math.floor(Math.random() * 100000);
+            
+            
+            // Informations patient
+            document.getElementById('patient-nom').textContent = formData.nom || '-';
+            document.getElementById('patient-prenom').textContent = formData.prenom || '-';
+            document.getElementById('patient-nom-2').textContent = formData.nom || '-';
+            document.getElementById('patient-prenom-2').textContent = formData.prenom || '-';
+            document.getElementById('patient-age').textContent = formData.age || '-';
+            document.getElementById('patient-dob').textContent = formData.dateNaissance || '-';
+            document.getElementById('patient-sexe').textContent = formData.sexe === 'M' ? 'M' : (formData.sexe === 'F' ? 'F' : '-');
+            document.getElementById('patient-adresse').textContent = formData.adresse || 'Adresse non renseignée';
+            document.getElementById('prescripteur').textContent = formData.prescripteur || 'Dr UMED';
+            document.getElementById('date-prelevement').textContent = formData.datePrelevement || '-';
+            document.getElementById('heure-prelevement').textContent = '-';
+            document.getElementById('type-echantillon').textContent = formData.typeEchantillon || '-';
+            
+            if (formData.notesSupplementaires) {
+                document.getElementById('notes-supplementaires').textContent = formData.notesSupplementaires;
+                document.getElementById('notes-supplementaires-row').style.display = 'block';
+            }
+            
+            // Remplir la nature de l'échantillon (dynamique)
+            const natureEchantillon = formData.typeEchantillon || 'Sang';
+            const natureHematologieElement = document.getElementById('nature-echantillon-hematologie');
+            if (natureHematologieElement) natureHematologieElement.textContent = natureEchantillon;
+            
+            const natureBiochimieElement = document.getElementById('nature-echantillon-biochimie');
+            if (natureBiochimieElement) natureBiochimieElement.textContent = natureEchantillon;
+            
+            // Remplir les commentaires
+            document.getElementById('hematologie-comments').textContent = formData.hematologieComments || '-';
+            document.getElementById('biochimie-comments').textContent = formData.biochimieComments || '-';            
+
+            
+            // Hématologie - Analyses demandées (remplissage dynamique du tableau)
+            updateHematologieTable(formData);            
+
+            
+            // Résultats hématologie - Remplir tous les champs avec les données du formulaire
+            const leucocytesValue = formData.leucocytes || '-';
+            const globulesRougesValue = formData.globulesRouges || '-';
+            const hemoglobineValue = formData.hemoglobine || '-';
+            const hematocriteValue = formData.hematocrite || '-';
+            const vgmValue = formData.vgm || '-';
+            const tcmhValue = formData.tcmh || '-';
+            const ccmhValue = formData.ccmh || '-';
+            const plaquettesValue = formData.plaquettes || '-';
+            const pnnValue = formData.pnn || '-';
+            const pneValue = formData.pne || '-';
+            const pnbValue = formData.pnb || '-';
+            const lymphocytesValue = formData.lymphocytes || '-';
+            const monocytesValue = formData.monocytes || '-';
+
+            // Fonction pour valider et colorer les valeurs anormales
+            function setValueWithValidation(elementId, value, min, max) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    // Remplacer la virgule par un point pour la conversion en nombre
+                    const cleanValue = value.toString().replace(',', '.');
+                    const numValue = parseFloat(cleanValue);
+                    
+                    // Définir le texte de l'élément
+                    element.textContent = value;
+                    element.style.fontWeight = 'bold';
+                    
+                    // Vérifier si la valeur est numérique et hors des intervalles de référence
+                    if (!isNaN(numValue) && (numValue < min || numValue > max)) {
+                        element.style.color = 'red'; // Valeur anormale en rouge
+                        console.log(`Valeur anormale détectée: ${value} (${numValue}) - Intervalle: ${min}-${max}`);
+                    } else {
+                        element.style.color = 'black'; // Valeur normale en noir
+                    }
+                }
+            }
+
+            // Fonction directe pour colorer les valeurs anormales
+            function colorerValeurAnormale(elementId, valeur, min, max) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    // Définir le texte
+                    element.textContent = valeur;
+                    
+                    // Convertir en nombre (remplacer virgule par point)
+                    const valeurNum = parseFloat(String(valeur).replace(',', '.'));
+                    
+                    // Vérifier si c'est une valeur numérique et si elle est hors limites
+                    if (!isNaN(valeurNum) && (valeurNum < min || valeurNum > max)) {
+                        // Valeur anormale - rouge
+                        element.style.color = '#FF0000';
+                    } else {
+                        // Valeur normale - noir
+                        element.style.color = '#000000';
+                    }
+                }
+            }
+            
+            // Appliquer la coloration pour chaque valeur avec les intervalles de référence "Hommes/Femmes"
+            colorerValeurAnormale('leucocytes-value', leucocytesValue, 4, 10);
+            colorerValeurAnormale('globules-rouges-value', globulesRougesValue, 4.5, 6);
+            colorerValeurAnormale('hemoglobine-value', hemoglobineValue, 12, 18);
+            colorerValeurAnormale('hematocrite-value', hematocriteValue, 40, 54);
+            colorerValeurAnormale('vgm-value', vgmValue, 82, 98);
+            colorerValeurAnormale('tcmh-value', tcmhValue, 27, 32);
+            colorerValeurAnormale('ccmh-value', ccmhValue, 32, 36);
+            colorerValeurAnormale('plaquettes-value', plaquettesValue, 150, 400);
+            // Les valeurs de la formule leucocytaire seront calculées plus bas, pas validées ici
+
+            // Calculer et mettre à jour les compteurs de la formule leucocytaire
+            // Les compteurs (le "soit...") sont saisis dans le formulaire, les pourcentages sont calculés
+            console.log('=== REMPLISSAGE FORMULE LEUCOCYTAIRE ===');
+            console.log('Leucocytes:', leucocytesValue);
+            console.log('PNN:', pnnValue);
+            console.log('PNE:', pneValue);
+            console.log('PNB:', pnbValue);
+            console.log('Lymphocytes:', lymphocytesValue);
+            console.log('Monocytes:', monocytesValue);
+            
+            // Remplir les compteurs même sans leucocytes totaux
+            const pnnCount = pnnValue !== '-' ? parseInt(pnnValue) : 0;
+            const pneCount = pneValue !== '-' ? parseInt(pneValue) : 0;
+            const pnbCount = pnbValue !== '-' ? parseInt(pnbValue) : 0;
+            const lymphocytesCount = lymphocytesValue !== '-' ? parseInt(lymphocytesValue) : 0;
+            const monocytesCount = monocytesValue !== '-' ? parseInt(monocytesValue) : 0;
+            
+            console.log('Compteurs calculés:', {pnnCount, pneCount, pnbCount, lymphocytesCount, monocytesCount});
+            
+            // Mettre à jour les compteurs d'abord
+            document.getElementById('pnn-count').textContent = pnnCount > 0 ? pnnCount : (pnnValue !== '-' ? '0' : '-');
+            document.getElementById('pne-count').textContent = pneCount > 0 ? pneCount.toString().padStart(2, '0') : (pneValue !== '-' ? '00' : '-');
+            document.getElementById('pnb-count').textContent = pnbCount > 0 ? pnbCount.toString().padStart(2, '0') : (pnbValue !== '-' ? '00' : '-');
+            document.getElementById('lymphocytes-count').textContent = lymphocytesCount > 0 ? lymphocytesCount : (lymphocytesValue !== '-' ? '0' : '-');
+            document.getElementById('monocytes-count').textContent = monocytesCount > 0 ? monocytesCount : (monocytesValue !== '-' ? '0' : '-');
+            
+            // Calculer les pourcentages seulement si on a des leucocytes totaux
+            if (leucocytesValue !== '-' && leucocytesValue !== '') {
+                const leucocytesNum = parseFloat(leucocytesValue.replace(',', '.'));
+                
+                if (leucocytesNum > 0) {
+                    // Calculer les pourcentages : (compteur / 1000) / leucocytes totaux * 100
+                    const pnnPercent = pnnCount > 0 ? ((pnnCount / 1000) / leucocytesNum * 100) : 0;
+                    const pnePercent = pneCount > 0 ? ((pneCount / 1000) / leucocytesNum * 100) : 0;
+                    const pnbPercent = pnbCount > 0 ? ((pnbCount / 1000) / leucocytesNum * 100) : 0;
+                    const lymphocytesPercent = lymphocytesCount > 0 ? ((lymphocytesCount / 1000) / leucocytesNum * 100) : 0;
+                    const monocytesPercent = monocytesCount > 0 ? ((monocytesCount / 1000) / leucocytesNum * 100) : 0;
+
+                    // Mettre à jour les pourcentages (afficher avec virgule décimale française et 1 décimale)
+                    document.getElementById('pnn-value').textContent = pnnCount > 0 ? pnnPercent.toFixed(1).replace('.', ',') : '-';
+                    document.getElementById('pne-value').textContent = pneCount > 0 ? pnePercent.toFixed(1).replace('.', ',') : '-';
+                    document.getElementById('pnb-value').textContent = pnbCount > 0 ? pnbPercent.toFixed(1).replace('.', ',') : '-';
+                    document.getElementById('lymphocytes-value').textContent = lymphocytesCount > 0 ? lymphocytesPercent.toFixed(1).replace('.', ',') : '-';
+                    document.getElementById('monocytes-value').textContent = monocytesCount > 0 ? monocytesPercent.toFixed(1).replace('.', ',') : '-';
+                    
+                    // Afficher les textes "%" et "soit" quand il y a des leucocytes totaux
+                    document.getElementById('pnn-percent-text').style.display = '';
+                    document.getElementById('pnn-soit-text').style.display = '';
+                    document.getElementById('pne-percent-text').style.display = '';
+                    document.getElementById('pne-soit-text').style.display = '';
+                    document.getElementById('pnb-percent-text').style.display = '';
+                    document.getElementById('pnb-soit-text').style.display = '';
+                    document.getElementById('lymphocytes-percent-text').style.display = '';
+                    document.getElementById('lymphocytes-soit-text').style.display = '';
+                    document.getElementById('monocytes-percent-text').style.display = '';
+                    document.getElementById('monocytes-soit-text').style.display = '';
+                }
+            } else {
+                // Pas de leucocytes totaux, masquer les pourcentages et les textes "%" et "soit"
+                document.getElementById('pnn-value').textContent = '';
+                document.getElementById('pne-value').textContent = '';
+                document.getElementById('pnb-value').textContent = '';
+                document.getElementById('lymphocytes-value').textContent = '';
+                document.getElementById('monocytes-value').textContent = '';
+                
+                // Masquer les textes "%" et "soit"
+                document.getElementById('pnn-percent-text').style.display = 'none';
+                document.getElementById('pnn-soit-text').style.display = 'none';
+                document.getElementById('pne-percent-text').style.display = 'none';
+                document.getElementById('pne-soit-text').style.display = 'none';
+                document.getElementById('pnb-percent-text').style.display = 'none';
+                document.getElementById('pnb-soit-text').style.display = 'none';
+                document.getElementById('lymphocytes-percent-text').style.display = 'none';
+                document.getElementById('lymphocytes-soit-text').style.display = 'none';
+                document.getElementById('monocytes-percent-text').style.display = 'none';
+                document.getElementById('monocytes-soit-text').style.display = 'none';
+            }
+            
+            // Parasitologie - Paludisme
+            const paluSection = document.getElementById('parasitologie-section');
+            if (formData.paluResult && formData.paluResult !== '') {
+                document.getElementById('palu-result').textContent = formData.paluResult;
+                if (formData.paluComments) {
+                    document.getElementById('palu-comments').style.display = 'inline';
+                    document.getElementById('palu-comments').querySelector('span').textContent = formData.paluComments;
+                }
+                if (formData.paluImage) {
+                    document.getElementById('palu-image-preview').src = formData.paluImage;
+                    document.getElementById('palu-image-container').style.display = 'inline';
+                }
+                paluSection.style.display = 'block';
+            } else {
+                paluSection.style.display = 'none';
+            }
+            
+            // Immuno-Hématologie - Groupe Sanguin
+            const immunoSection = document.getElementById('immuno-hematologie-section');
+            if (formData.groupeSanguinResult && formData.groupeSanguinResult !== '') {
+                document.getElementById('groupe-sanguin-result').textContent = formData.groupeSanguinResult;
+                if (formData.groupeSanguinComments) {
+                    document.getElementById('groupe-sanguin-comments').style.display = 'inline';
+                    document.getElementById('groupe-sanguin-comments').querySelector('span').textContent = formData.groupeSanguinComments;
+                }
+                if (formData.groupeSanguinImage) {
+                    document.getElementById('groupe-sanguin-image-preview').src = formData.groupeSanguinImage;
+                    document.getElementById('groupe-sanguin-image-container').style.display = 'inline';
+                }
+                immunoSection.style.display = 'block';
+            } else {
+                immunoSection.style.display = 'none';
+            }
+            
+            // Sérologie Infectieuse - HIV
+            const serologieSection = document.getElementById('serologie-section');
+            if (formData.hivResult && formData.hivResult !== '') {
+                document.getElementById('hiv-result').textContent = formData.hivResult;
+                if (formData.hivComments) {
+                    document.getElementById('hiv-comments').style.display = 'inline';
+                    document.getElementById('hiv-comments').querySelector('span').textContent = formData.hivComments;
+                }
+                if (formData.hivImage) {
+                    document.getElementById('hiv-image-preview').src = formData.hivImage;
+                    document.getElementById('hiv-image-container').style.display = 'inline';
+                }
+                serologieSection.style.display = 'block';
+            } else {
+                serologieSection.style.display = 'none';
+            }            
+
+            
+            // Bilan Sanguin - Hématologie (remplir les valeurs dans le tableau fixe)
+            console.log('Remplissage Bilan Sanguin - leucocytes:', formData.leucocytes);
+            
+            // Vérifier si au moins une valeur hématologie est renseignée (sans les valeurs par défaut)
+            const bilanSanguinSection = document.getElementById('bilan-sanguin-section');
+            const hasHematoData = (formData.globulesRouges && formData.globulesRouges !== '') || 
+                                  (formData.hematocrite && formData.hematocrite !== '') || 
+                                  (formData.hemoglobine && formData.hemoglobine !== '') || 
+                                  (formData.vgm && formData.vgm !== '') || 
+                                  (formData.tcmh && formData.tcmh !== '') || 
+                                  (formData.ccmh && formData.ccmh !== '') || 
+                                  (formData.plaquettes && formData.plaquettes !== '') || 
+                                  (formData.leucocytes && formData.leucocytes !== '') || 
+                                  (formData.pnn && formData.pnn !== '') || 
+                                  (formData.pne && formData.pne !== '') || 
+                                  (formData.pnb && formData.pnb !== '') || 
+                                  (formData.lymphocytes && formData.lymphocytes !== '') || 
+                                  (formData.monocytes && formData.monocytes !== '');
+            
+            if (hasHematoData) {
+                bilanSanguinSection.style.display = 'block';
+            } else {
+                bilanSanguinSection.style.display = 'none';
+            }
+            
+            // Remplir seulement les valeurs (pas d'antécédents dans ce tableau)
+            const leucocytesElement = document.getElementById('leucocytes-value');
+            if (leucocytesElement) leucocytesElement.textContent = formData.leucocytes || '-';
+            
+            const globulesRougesElement = document.getElementById('globules-rouges-value');
+            if (globulesRougesElement) globulesRougesElement.textContent = formData.globulesRouges || '-';
+            
+            const hemoglobineElement = document.getElementById('hemoglobine-value');
+            if (hemoglobineElement) hemoglobineElement.textContent = formData.hemoglobine || '-';
+            
+            
+            // Commentaires biochimie (si l'élément existe)
+            const biochimieCommentsElement = document.getElementById('biochimie-comments');
+            if (biochimieCommentsElement) {
+                biochimieCommentsElement.textContent = formData.biochimieComments || '-';
+            }
+            
+            // Remplir les valeurs de la section Biochimie avec validation des valeurs anormales
+            colorerValeurAnormale('glycemie-value', formData.glycemieResult || '-', 0.7, 1.0);
+            colorerValeurAnormale('uree-value', formData.ureeResult || '-', 0.15, 0.45);
+            colorerValeurAnormale('creatinine-value', formData.creatinineResult || '-', 5, 13);
+            colorerValeurAnormale('asat-value', formData.asatResult || '-', 0, 45);
+            colorerValeurAnormale('alat-value', formData.alatResult || '-', 0, 45);
+            colorerValeurAnormale('ggt-value', formData.ggtResult || '-', 0, 55);
+            colorerValeurAnormale('cholesterol-value', formData.cholesterolResult || '-', 0, 2.0);
+            colorerValeurAnormale('triglycerides-value', formData.triglyceridesResult || '-', 0.4, 1.7);
+            colorerValeurAnormale('hdl-value', formData.hdlResult || '-', 0.6, 999);
+            colorerValeurAnormale('ldl-value', formData.ldlResult || '-', 0, 1.0);
+            colorerValeurAnormale('acide-urique-value', formData.acideUriqueResult || '-', 25, 70);
+            colorerValeurAnormale('crp-value', formData.crpResult || '-', 0, 5);
+            
+            // Vérifier si au moins une valeur biochimie est renseignée
+            const biochimieSection = document.getElementById('biochimie-section');
+            const hasBiochimieData = formData.glycemieResult || formData.ureeResult || formData.creatinineResult || 
+                                     formData.asatResult || formData.alatResult || formData.ggtResult || 
+                                     formData.cholesterolResult || formData.triglyceridesResult || formData.hdlResult || 
+                                     formData.ldlResult || formData.acideUriqueResult || formData.crpResult;
+            
+            if (hasBiochimieData) {
+                biochimieSection.style.display = 'block';
+            } else {
+                biochimieSection.style.display = 'none';
+            }
+        }
+        
+        // Fonction pour mettre en évidence les valeurs anormales
+        function highlightAbnormalValuesOld(elementId, value, minRef, maxRef) {
+            const element = document.getElementById(elementId);
+            if (!element || !value) return;
+            
+            const numValue = parseFloat(value);
+            const min = parseFloat(minRef);
+            const max = parseFloat(maxRef);
+            
+            if (numValue < min || numValue > max) {
+                element.classList.add('abnormal-value');
+            } else {
+                element.classList.add('normal-value');
+            }
+        }
+        
+        // Gestion des images dans les tableaux
+        function handleTableImages() {
+            const formData = getFormData();
+            
+            // Gestion image Paludisme
+            const paluImageContainer = document.getElementById('palu-image-container');
+            const paluNoImage = document.getElementById('palu-no-image');
+            if (formData.paluImage) {
+                document.getElementById('palu-image-preview').src = formData.paluImage;
+                paluImageContainer.style.display = 'block';
+                if (paluNoImage) paluNoImage.style.display = 'none';
+            } else {
+                paluImageContainer.style.display = 'none';
+                if (paluNoImage) paluNoImage.style.display = 'inline';
+            }
+            
+            // Gestion image HIV
+            const hivImageContainer = document.getElementById('hiv-image-container');
+            const hivNoImage = document.getElementById('hiv-no-image');
+            if (formData.hivImage) {
+                document.getElementById('hiv-image-preview').src = formData.hivImage;
+                hivImageContainer.style.display = 'block';
+                if (hivNoImage) hivNoImage.style.display = 'none';
+            } else {
+                hivImageContainer.style.display = 'none';
+                if (hivNoImage) hivNoImage.style.display = 'inline';
+            }
+            
+            // Gestion image Groupe sanguin
+            const groupeImageContainer = document.getElementById('groupe-sanguin-image-container');
+            const groupeNoImage = document.getElementById('groupe-sanguin-no-image');
+            if (formData.groupeSanguinImage) {
+                document.getElementById('groupe-sanguin-image-preview').src = formData.groupeSanguinImage;
+                groupeImageContainer.style.display = 'block';
+                if (groupeNoImage) groupeNoImage.style.display = 'none';
+            } else {
+                groupeImageContainer.style.display = 'none';
+                if (groupeNoImage) groupeNoImage.style.display = 'inline';
+            }
+        }
+        
+        // Ancienne fonction pour compatibilité
+        function hideEmptyImageContainers() {
+            const formData = getFormData(); // CORRECTION: récupérer formData
+            handleTableImages();
+            
+            // Masquer tous les conteneurs d'images qui n'ont pas de données
+            const imageContainers = [
+                { container: 'palu-image-container', data: formData.paluImage },
+                { container: 'hiv-image-container', data: formData.hivImage },
+                { container: 'groupe-sanguin-image-container', data: formData.groupeSanguinImage }
+            ];
+            
+            imageContainers.forEach(item => {
+                if (!item.data) {
+                    const container = document.getElementById(item.container);
+                    if (container) {
+                        container.style.display = 'none';
+                        // Masquer aussi l'image elle-même
+                        const img = container.querySelector('img');
+                        if (img) {
+                            img.style.display = 'none';
+                        }
+                    }
+                }
+            });
+        }            
+
+
+        // Supprimé - remplacé par DOMContentLoaded consolidé plus bas
+
+        // Redirection vers la fonction complète
+        function highlightAbnormalValues() {
+            forceValidateAbnormalValues();
+        }
+
+        // Test de récupération des données
+        function testLocalStorage() {
+            console.log('=== TEST LOCALSTORAGE ===');
+            const rawData = localStorage.getItem('formData');
+            console.log('Données brutes:', rawData);
+            
+            if (rawData) {
+                try {
+                    const parsedData = JSON.parse(rawData);
+                    console.log('Données parsées:', parsedData);
+                    console.log('Nom:', parsedData.nom);
+                    console.log('Prénom:', parsedData.prenom);
+                } catch (e) {
+                    console.error('Erreur de parsing:', e);
+                }
+            } else {
+                console.log('AUCUNE DONNÉE TROUVÉE dans localStorage');
+                console.log('Clés disponibles:', Object.keys(localStorage));
+            }
+        }
+
+        // Fonction de validation robuste et complète
+        function forceValidateAbnormalValues() {
+            console.log('=== VALIDATION COMPLÈTE DES VALEURS ANORMALES ===');
+            
+            // Fonction utilitaire pour marquer proprement (en rouge pour les valeurs anormales)
+            function markAbnormalClean(elementId, reason) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    console.log(`❌ VALEUR ANORMALE: ${elementId} = "${element.textContent}" - ${reason}`);
+                    element.style.color = 'red'; // Valeur anormale en rouge
+                    element.style.fontWeight = 'bold';
+                    element.style.backgroundColor = 'transparent'; // Pas de fond coloré
+                    // PAS de bordure rouge
+                }
+            }
+            
+            // Validation avec les vraies normes médicales
+            const sexe = 'M'; // Par défaut homme pour test
+            
+            // === HÉMATOLOGIE AVEC VALEURS DE RÉFÉRENCE HOMMES/FEMMES ===
+            
+            // Récupérer les données du patient
+            const formData = JSON.parse(localStorage.getItem('formData') || '{}');
+            
+            // Fonction helper pour parser les bornes "min-max"
+            function parseRange(rangeStr) {
+                const parts = rangeStr.split('-');
+                return {
+                    min: parseFloat(parts[0]),
+                    max: parseFloat(parts[1])
+                };
+            }
+            
+            console.log(`=== VALIDATION HÉMATOLOGIE AVEC VALEURS HOMMES/FEMMES ===`);
+            
+            // Globules blancs (Leucocytes) : 4-10 giga/L
+            const globulesBlancs = parseFloat(document.getElementById('globules-blancs-value')?.textContent || '0');
+            if (globulesBlancs > 0 && (globulesBlancs < 4 || globulesBlancs > 10)) {
+                markAbnormalClean('globules-blancs-value', `Leucocytes ${globulesBlancs} hors norme 4-10 giga/L`);
+            }
+            
+            // Globules rouges (Érythrocytes) : 4.5-6 téra/L
+            const globulesRouges = parseFloat(document.getElementById('globules-rouges-value')?.textContent || '0');
+            if (globulesRouges > 0 && (globulesRouges < 4.5 || globulesRouges > 6)) {
+                markAbnormalClean('globules-rouges-value', `Érythrocytes ${globulesRouges} hors norme 4.5-6 téra/L`);
+            }
+            
+            // Hémoglobine : 12-18 g/dL
+            const hemoglobine = parseFloat(document.getElementById('hemoglobine-value')?.textContent || '0');
+            if (hemoglobine > 0 && (hemoglobine < 12 || hemoglobine > 18)) {
+                markAbnormalClean('hemoglobine-value', `Hémoglobine ${hemoglobine} hors norme 12-18 g/dL`);
+            }
+            
+            // Hématocrite : 40-54 %
+            const hematocrite = parseFloat(document.getElementById('hematocrite-value')?.textContent || '0');
+            if (hematocrite > 0 && (hematocrite < 40 || hematocrite > 54)) {
+                markAbnormalClean('hematocrite-value', `Hématocrite ${hematocrite} hors norme 40-54 %`);
+            }
+            
+            // VGM : 82-98 fL
+            const vgm = parseFloat(document.getElementById('vgm-value')?.textContent || '0');
+            if (vgm > 0 && (vgm < 82 || vgm > 98)) {
+                markAbnormalClean('vgm-value', `VGM ${vgm} hors norme 82-98 fL`);
+            }
+            
+            // TCMH : 27-32 pg
+            const tcmh = parseFloat(document.getElementById('tcmh-value')?.textContent || '0');
+            if (tcmh > 0 && (tcmh < 27 || tcmh > 32)) {
+                markAbnormalClean('tcmh-value', `TCMH ${tcmh} hors norme 27-32 pg`);
+            }
+            
+            // CCMH : 32-36 g/dL
+            const ccmh = parseFloat(document.getElementById('ccmh-value')?.textContent || '0');
+            if (ccmh > 0 && (ccmh < 32 || ccmh > 36)) {
+                markAbnormalClean('ccmh-value', `CCMH ${ccmh} hors norme 32-36 g/dL`);
+            }
+            
+            // Plaquettes
+            // Plaquettes : 150-400 giga/L
+            const plaquettes = parseFloat(document.getElementById('plaquettes-value')?.textContent || '0');
+            if (plaquettes > 0 && (plaquettes < 150 || plaquettes > 400)) {
+                markAbnormalClean('plaquettes-value', `Plaquettes ${plaquettes} hors norme 150-400 giga/L`);
+            }
+            
+            // Polynucléaires neutrophiles : 1800-7500
+            const pnn = parseFloat(document.getElementById('pnn-value')?.textContent || '0');
+            if (pnn > 0 && (pnn < 1800 || pnn > 7500)) {
+                markAbnormalClean('pnn-value', `Polynucléaires neutrophiles ${pnn} hors norme 1800-7500`);
+            }
+            
+            // Polynucléaires éosinophiles : 40-800
+            const pne = parseFloat(document.getElementById('pne-value')?.textContent || '0');
+            if (pne > 0 && (pne < 40 || pne > 800)) {
+                markAbnormalClean('pne-value', `Polynucléaires éosinophiles ${pne} hors norme 40-800`);
+            }
+            
+            // Polynucléaires basophiles : 0-200
+            const pnb = parseFloat(document.getElementById('pnb-value')?.textContent || '0');
+            if (pnb > 0 && pnb > 200) {
+                markAbnormalClean('pnb-value', `Polynucléaires basophiles ${pnb} hors norme 0-200`);
+            }
+            
+            // Lymphocytes : 1500-4000
+            const lymphocytes = parseFloat(document.getElementById('lymphocytes-value')?.textContent || '0');
+            if (lymphocytes > 0 && (lymphocytes < 1500 || lymphocytes > 4000)) {
+                markAbnormalClean('lymphocytes-value', `Lymphocytes ${lymphocytes} hors norme 1500-4000`);
+            }
+            
+            // Monocytes : 200-1000
+            const monocytes = parseFloat(document.getElementById('monocytes-value')?.textContent || '0');
+            if (monocytes > 0 && (monocytes < 200 || monocytes > 1000)) {
+                markAbnormalClean('monocytes-value', `Monocytes ${monocytes} hors norme 200-1000`);
+            }
+            
+            // === BIOCHIMIE ===
+            
+            // Glycémie (0.70-1.00)
+            const glycemie = parseFloat(document.getElementById('glycemie-value')?.textContent || '0');
+            if (glycemie > 0 && (glycemie < 0.70 || glycemie > 1.00)) {
+                markAbnormalClean('glycemie-value', `Glycémie ${glycemie} hors norme 0.70-1.00`);
+            }
+            
+            // Urée (0.15-0.45)
+            const uree = parseFloat(document.getElementById('uree-value')?.textContent || '0');
+            if (uree > 0 && (uree < 0.15 || uree > 0.45)) {
+                markAbnormalClean('uree-value', `Urée ${uree} hors norme 0.15-0.45`);
+            }
+            
+            // Créatinine H: 7-13, F: 5-12
+            const creatinine = parseFloat(document.getElementById('creatinine-value')?.textContent || '0');
+            if (creatinine > 0) {
+                if (sexe === 'F' && (creatinine < 5 || creatinine > 12)) {
+                    markAbnormalClean('creatinine-value', `Créatinine F ${creatinine} hors norme 5-12`);
+                } else if (sexe === 'M' && (creatinine < 7 || creatinine > 13)) {
+                    markAbnormalClean('creatinine-value', `Créatinine M ${creatinine} hors norme 7-13`);
+                }
+            }
+            
+            // ASAT H: <45, F: <35
+            const asat = parseFloat(document.getElementById('asat-value')?.textContent || '0');
+            const asatLimit = sexe === 'F' ? 35 : 45;
+            if (asat > asatLimit) {
+                markAbnormalClean('asat-value', `ASAT ${asat} > ${asatLimit} (${sexe})`);
+            }
+            
+            // ALAT H: <45, F: <35
+            const alat = parseFloat(document.getElementById('alat-value')?.textContent || '0');
+            const alatLimit = sexe === 'F' ? 35 : 45;
+            if (alat > alatLimit) {
+                markAbnormalClean('alat-value', `ALAT ${alat} > ${alatLimit} (${sexe})`);
+            }
+            
+            // GGT H: <55, F: <38
+            const ggt = parseFloat(document.getElementById('ggt-value')?.textContent || '0');
+            const ggtLimit = sexe === 'F' ? 38 : 55;
+            if (ggt > ggtLimit) {
+                markAbnormalClean('ggt-value', `GGT ${ggt} > ${ggtLimit} (${sexe})`);
+            }
+            
+            // Cholestérol (<2.0)
+            const cholesterol = parseFloat(document.getElementById('cholesterol-value')?.textContent || '0');
+            if (cholesterol > 2.0) {
+                markAbnormalClean('cholesterol-value', `Cholestérol ${cholesterol} > 2.0`);
+            }
+            
+            // Triglycérides (0.4-1.7)
+            const triglycerides = parseFloat(document.getElementById('triglycerides-value')?.textContent || '0');
+            if (triglycerides > 0 && (triglycerides < 0.4 || triglycerides > 1.7)) {
+                markAbnormalClean('triglycerides-value', `Triglycérides ${triglycerides} hors norme 0.4-1.7`);
+            }
+            
+            // HDL (>0.60)
+            const hdl = parseFloat(document.getElementById('hdl-value')?.textContent || '0');
+            if (hdl > 0 && hdl < 0.60) {
+                markAbnormalClean('hdl-value', `HDL ${hdl} < 0.60`);
+            }
+            
+            // LDL (<1.0)
+            const ldl = parseFloat(document.getElementById('ldl-value')?.textContent || '0');
+            if (ldl > 1.0) {
+                markAbnormalClean('ldl-value', `LDL ${ldl} > 1.0`);
+            }
+            
+            // Acide Urique H: 30-70, F: 25-60
+            const acideUrique = parseFloat(document.getElementById('acide-urique-value')?.textContent || '0');
+            if (acideUrique > 0) {
+                if (sexe === 'F' && (acideUrique < 25 || acideUrique > 60)) {
+                    markAbnormalClean('acide-urique-value', `Acide Urique F ${acideUrique} hors norme 25-60`);
+                } else if (sexe === 'M' && (acideUrique < 30 || acideUrique > 70)) {
+                    markAbnormalClean('acide-urique-value', `Acide Urique M ${acideUrique} hors norme 30-70`);
+                }
+            }
+            
+            // CRP (<5)
+            const crp = parseFloat(document.getElementById('crp-value')?.textContent || '0');
+            if (crp > 5) {
+                markAbnormalClean('crp-value', `CRP ${crp} > 5`);
+            }
+            
+            console.log('=== FIN VALIDATION COMPLÈTE ===');
+        }
+
+        // Fonction pour calculer les valeurs de référence selon l'âge
+        function getHematologyReferences(age) {
+            const ageNum = parseInt(age) || 0;
+            
+            if (ageNum <= 0.17) { // Naissance - 2 mois (0-2 mois)
+                return {
+                    gr: "2.7-7.0",
+                    hte: "0.28-0.75", 
+                    hb: "90-237",
+                    vgm: "77-125",
+                    tcmh: "26-40",
+                    ccmh: "280-370",
+                    plaquettes: "150-650",
+                    leucocytes: "5-30",
+                    pnn: "0.7-26",
+                    pne: "0-2",
+                    pnb: "0-0.18",
+                    lymphocytes: "2-11.5",
+                    monocytes: "0-2"
+                };
+            } else if (ageNum <= 2) { // 3 mois - 2 ans
+                return {
+                    gr: "3.1-5.5",
+                    hte: "0.29-0.41",
+                    hb: "95-141", 
+                    vgm: "68-108",
+                    tcmh: "23-35",
+                    ccmh: "300-374",
+                    plaquettes: "200-550",
+                    leucocytes: "6-18",
+                    pnn: "1-8.5",
+                    pne: "0.1-1",
+                    pnb: "0-0.1",
+                    lymphocytes: "3-13.5",
+                    monocytes: "0.2-1.2"
+                };
+            } else if (ageNum <= 12) { // 2 ans - 12 ans
+                return {
+                    gr: "3.9-5.3",
+                    hte: "0.32-0.45",
+                    hb: "110-147",
+                    vgm: "72-95", 
+                    tcmh: "24-33",
+                    ccmh: "310-370",
+                    plaquettes: "166-558",
+                    leucocytes: "4-17",
+                    pnn: "1.5-8.5",
+                    pne: "0.05-0.85",
+                    pnb: "0.02-0.24",
+                    lymphocytes: "1-9.5",
+                    monocytes: "0.15-1.3"
+                };
+            } else if (ageNum <= 15) { // 12 ans - 15 ans
+                return {
+                    gr: "4.0-5.6",
+                    hte: "0.35-0.49",
+                    hb: "113-166",
+                    vgm: "75-98",
+                    tcmh: "25-35", 
+                    ccmh: "310-370",
+                    plaquettes: "160-395",
+                    leucocytes: "3.75-13",
+                    pnn: "1.5-7.2",
+                    pne: "0.04-0.89",
+                    pnb: "0.01-0.23",
+                    lymphocytes: "1.3-4.5",
+                    monocytes: "0.15-1.3"
+                };
+            } else { // 15-80 ans (Adultes)
+                return {
+                    gr: "3.8-6.0",
+                    hte: "0.34-0.53",
+                    hb: "115-180",
+                    vgm: "76-98",
+                    tcmh: "24-34",
+                    ccmh: "310-365", 
+                    plaquettes: "140-445",
+                    leucocytes: "3.8-11",
+                    pnn: "1.3-7.7",
+                    pne: "0.02-0.63",
+                    pnb: "0-0.11",
+                    lymphocytes: "1-4.8",
+                    monocytes: "0.15-1.0"
+                };
+            }
+        }
+
+        // Fonction pour mettre à jour les valeurs de référence dans le tableau
+        function updateHematologyReferences() {
+            const formData = JSON.parse(localStorage.getItem('formData') || '{}');
+            const age = formData.age || 0;
+            const references = getHematologyReferences(age);
+            
+            // Mettre à jour toutes les cellules de référence (avec vérification d'existence)
+            const updateReference = (id, value) => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.textContent = value;
+                } else {
+                    console.log(`Element ${id} non trouvé - ignoré`);
+                }
+            };
+            
+            updateReference('gr-reference', references.gr);
+            updateReference('hte-reference', references.hte);
+            updateReference('hb-reference', references.hb);
+            updateReference('vgm-reference', references.vgm);
+            updateReference('tcmh-reference', references.tcmh);
+            updateReference('ccmh-reference', references.ccmh);
+            updateReference('plaquettes-reference', references.plaquettes);
+            updateReference('leucocytes-reference', references.leucocytes);
+            updateReference('pnn-reference', references.pnn);
+            updateReference('pne-reference', references.pne);
+            updateReference('pnb-reference', references.pnb);
+            updateReference('lymphocytes-reference', references.lymphocytes);
+            updateReference('monocytes-reference', references.monocytes);
+            
+            console.log(`Valeurs de référence mises à jour pour âge: ${age} ans`);
+        }
+
+        // Appeler automatiquement toutes les fonctions au chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOMContentLoaded déclenché');
+            testLocalStorage();
+            fillReport();
+            updateHematologyReferences(); // Mettre à jour les références selon l'âge
+            hideEmptyImageContainers();
+            
+            // Validation unique après 200ms pour garantir le remplissage
+            setTimeout(function() {
+                console.log('Lancement validation des valeurs anormales');
+                forceValidateAbnormalValues();
+                updatePageCount(); // Mettre à jour le nombre de pages après le remplissage
+            }, 200);
+            
+            // Masquer les lignes vides avec un délai plus long pour s'assurer que tout est rempli
+            setTimeout(function() {
+                console.log('Masquage des lignes vides...');
+                hideEmptyTableRows();
+            }, 500);
+        });
+
+        // Fonction pour calculer et mettre à jour le nombre de pages
+        function updatePageCount() {
+            // Attendre que le contenu soit complètement rendu
+            setTimeout(() => {
+                const reportContainer = document.querySelector('.report-container');
+                if (!reportContainer) return;
+
+                // Hauteur d'une page A4 en pixels (approximation)
+                const pageHeight = window.innerHeight * 0.9; // 90% de la hauteur de l'écran
+                
+                // Hauteur réelle du contenu
+                const contentHeight = reportContainer.scrollHeight;
+                
+                // Calculer le nombre de pages nécessaires
+                const totalPages = Math.max(1, Math.ceil(contentHeight / pageHeight));
+                
+                // Mettre à jour l'affichage
+                const pageInfo = document.getElementById('page-info');
+                if (pageInfo) {
+                    pageInfo.textContent = `Page 1 sur ${totalPages}`;
+                }
+                
+                console.log(`Hauteur du contenu: ${contentHeight}px, Pages calculées: ${totalPages}`);
+            }, 500);
+        }
+
+        // Fonction plus précise pour l'impression
+        function updatePageCountForPrint() {
+            // Utiliser les dimensions réelles d'impression A4
+            const a4HeightMm = 297; // Hauteur A4 en mm
+            const marginMm = 10; // Marges totales (haut + bas)
+            const usableHeightMm = a4HeightMm - marginMm;
+            
+            // Convertir en pixels (approximation: 1mm ≈ 3.78px à 96 DPI)
+            const usableHeightPx = usableHeightMm * 3.78;
+            
+            const reportContainer = document.querySelector('.report-container');
+            if (!reportContainer) return;
+            
+            const contentHeight = reportContainer.scrollHeight;
+            const totalPages = Math.max(1, Math.ceil(contentHeight / usableHeightPx));
+            
+            const pageInfo = document.getElementById('page-info');
+            if (pageInfo) {
+                pageInfo.textContent = `Page 1 sur ${totalPages}`;
+            }
+        }
+
+        // Appeler la fonction au chargement et lors du redimensionnement
+        window.addEventListener('load', updatePageCount);
+        window.addEventListener('resize', updatePageCount);
+        
+        // Appeler avant l'impression
+        window.addEventListener('beforeprint', updatePageCountForPrint);
+
+        // Fonction pour masquer les lignes vides dans les tableaux
+        function hideEmptyTableRows() {
+            // Liste des champs du bilan sanguin avec leurs IDs de ligne correspondants
+            const bilanSanguinFields = [
+                { valueId: 'leucocytes-value', rowId: 'leucocytes-row' },
+                { valueId: 'globules-rouges-value', rowId: 'globules-rouges-row' },
+                { valueId: 'hemoglobine-value', rowId: 'hemoglobine-row' },
+                { valueId: 'hematocrite-value', rowId: 'hematocrite-row' },
+                { valueId: 'vgm-value', rowId: 'vgm-row' },
+                { valueId: 'tcmh-value', rowId: 'tcmh-row' },
+                { valueId: 'ccmh-value', rowId: 'ccmh-row' },
+                { valueId: 'plaquettes-value', rowId: 'plaquettes-row' }
+            ];
+
+            // Liste des champs de biochimie avec leurs IDs de ligne correspondants
+            const biochimieFields = [
+                { valueId: 'glycemie-value', rowId: 'glycemie-row' },
+                { valueId: 'uree-value', rowId: 'uree-row' },
+                { valueId: 'creatinine-value', rowId: 'creatinine-row' },
+                { valueId: 'asat-value', rowId: 'asat-row' },
+                { valueId: 'alat-value', rowId: 'alat-row' },
+                { valueId: 'ggt-value', rowId: 'ggt-row' },
+                { valueId: 'cholesterol-value', rowId: 'cholesterol-row' },
+                { valueId: 'triglycerides-value', rowId: 'triglycerides-row' },
+                { valueId: 'hdl-value', rowId: 'hdl-row' },
+                { valueId: 'ldl-value', rowId: 'ldl-row' },
+                { valueId: 'acide-urique-value', rowId: 'acide-urique-row' },
+                { valueId: 'crp-value', rowId: 'crp-row' }
+            ];
+
+            // Fonction pour vérifier si une valeur est vide
+            function isEmpty(value) {
+                const isEmpty = !value || value === '-' || value === '' || value.trim() === '';
+                console.log(`Vérification valeur: "${value}" -> isEmpty: ${isEmpty}`);
+                return isEmpty;
+            }
+
+            // Masquer les lignes vides du bilan sanguin
+            console.log('=== BILAN SANGUIN ===');
+            let hasBilanSanguinData = false;
+
+            bilanSanguinFields.forEach(field => {
+                const valueElement = document.getElementById(field.valueId);
+                const rowElement = document.getElementById(field.rowId);
+                
+                console.log(`Champ: ${field.valueId}`);
+                console.log(`Element trouvé: ${valueElement ? 'OUI' : 'NON'}`);
+                console.log(`Ligne trouvée: ${rowElement ? 'OUI' : 'NON'}`);
+                
+                if (valueElement && rowElement) {
+                    const value = valueElement.textContent;
+                    console.log(`Valeur actuelle: "${value}"`);
+                    
+                    if (isEmpty(value)) {
+                        console.log(`-> MASQUER la ligne ${field.rowId}`);
+                        rowElement.style.display = 'none';
+                    } else {
+                        console.log(`-> AFFICHER la ligne ${field.rowId}`);
+                        rowElement.style.display = '';
+                        hasBilanSanguinData = true; // Au moins une ligne a des données
+                    }
+                }
+                console.log('---');
+            });
+
+            // Masquer le titre et le tableau hémogramme si aucune ligne n'a de données
+            const hemogrammeTitle = document.getElementById('hemogramme-title');
+            const hemogrammeSubtitle1 = document.getElementById('hemogramme-subtitle1');
+            const hemogrammeSubtitle2 = document.getElementById('hemogramme-subtitle2');
+            const hemogrammeTable = document.getElementById('hemogramme-table');
+            
+            if (!hasBilanSanguinData) {
+                console.log('-> MASQUER le titre et tableau Hémogramme (aucune donnée)');
+                if (hemogrammeTitle) hemogrammeTitle.style.display = 'none';
+                if (hemogrammeSubtitle1) hemogrammeSubtitle1.style.display = 'none';
+                if (hemogrammeSubtitle2) hemogrammeSubtitle2.style.display = 'none';
+                if (hemogrammeTable) hemogrammeTable.style.display = 'none';
+            } else {
+                console.log('-> AFFICHER le titre et tableau Hémogramme (données présentes)');
+                if (hemogrammeTitle) hemogrammeTitle.style.display = '';
+                if (hemogrammeSubtitle1) hemogrammeSubtitle1.style.display = '';
+                if (hemogrammeSubtitle2) hemogrammeSubtitle2.style.display = '';
+                if (hemogrammeTable) hemogrammeTable.style.display = '';
+            }
+
+            // Masquer les lignes vides de biochimie
+            console.log('=== BIOCHIMIE ===');
+            biochimieFields.forEach(field => {
+                const valueElement = document.getElementById(field.valueId);
+                const rowElement = document.getElementById(field.rowId);
+                
+                console.log(`Champ: ${field.valueId}`);
+                console.log(`Element trouvé: ${valueElement ? 'OUI' : 'NON'}`);
+                console.log(`Ligne trouvée: ${rowElement ? 'OUI' : 'NON'}`);
+                
+                if (valueElement && rowElement) {
+                    const value = valueElement.textContent;
+                    console.log(`Valeur actuelle: "${value}"`);
+                    
+                    if (isEmpty(value)) {
+                        console.log(`-> MASQUER la ligne ${field.rowId}`);
+                        rowElement.style.display = 'none';
+                    } else {
+                        console.log(`-> AFFICHER la ligne ${field.rowId}`);
+                        rowElement.style.display = '';
+                    }
+                }
+                console.log('---');
+            });
+
+            // Masquer les lignes vides de la formule leucocytaire
+            console.log('=== FORMULE LEUCOCYTAIRE ===');
+            const formuleLeucFields = [
+                { countId: 'pnn-count', rowId: 'pnn-formule-row' },
+                { countId: 'pne-count', rowId: 'pne-formule-row' },
+                { countId: 'pnb-count', rowId: 'pnb-formule-row' },
+                { countId: 'lymphocytes-count', rowId: 'lymphocytes-formule-row' },
+                { countId: 'monocytes-count', rowId: 'monocytes-formule-row' }
+            ];
+
+            let hasFormuleLeucData = false;
+
+            formuleLeucFields.forEach(field => {
+                const countElement = document.getElementById(field.countId);
+                const rowElement = document.getElementById(field.rowId);
+                
+                console.log(`Champ: ${field.countId}`);
+                console.log(`Element trouvé: ${countElement ? 'OUI' : 'NON'}`);
+                console.log(`Ligne trouvée: ${rowElement ? 'OUI' : 'NON'}`);
+                
+                if (countElement && rowElement) {
+                    const countValue = countElement.textContent;
+                    console.log(`Valeur compteur: "${countValue}"`);
+                    
+                    if (isEmpty(countValue)) {
+                        console.log(`-> MASQUER la ligne ${field.rowId}`);
+                        rowElement.style.display = 'none';
+                    } else {
+                        console.log(`-> AFFICHER la ligne ${field.rowId}`);
+                        rowElement.style.display = '';
+                        hasFormuleLeucData = true; // Au moins une ligne a des données
+                    }
+                }
+                console.log('---');
+            });
+
+            // Masquer le titre et le tableau si aucune ligne n'a de données
+            const formuleTitle = document.getElementById('formule-leucocytaire-title');
+            const formuleTable = document.getElementById('formule-leucocytaire-table');
+            
+            if (!hasFormuleLeucData) {
+                console.log('-> MASQUER le titre et tableau Formule Leucocytaire (aucune donnée)');
+                if (formuleTitle) formuleTitle.style.display = 'none';
+                if (formuleTable) formuleTable.style.display = 'none';
+            } else {
+                console.log('-> AFFICHER le titre et tableau Formule Leucocytaire (données présentes)');
+                if (formuleTitle) formuleTitle.style.display = '';
+                if (formuleTable) formuleTable.style.display = '';
+            }
+
+            console.log('Lignes vides masquées dans les tableaux');
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

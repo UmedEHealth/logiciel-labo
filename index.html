@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#3498db">
+    <title>UMED - Laboratoire</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --umed-blue: #3498db;
+            --umed-dark-blue: #2980b9;
+            --umed-light-blue: #ebf5fb;
+        }
+        body {
+            background-color: var(--umed-light-blue);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        .navbar {
+            background-color: white;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.02);
+            padding: 0;
+            margin-bottom: 3px;
+            min-height: auto;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            width: auto;
+            padding: 0;
+            margin: 0;
+            line-height: 0;
+        }
+
+        .navbar .container {
+            justify-content: flex-start;
+            padding-left: 8px;
+            min-height: auto;
+        }
+
+        .navbar-brand img {
+            height: auto;
+            width: 110px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        
+        /* Styles responsives pour la navbar */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 5px 0;
+            }
+            
+            .navbar-brand img {
+                width: 90px;
+            }
+        }
+
+        .form-container {
+            display: none;
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+        .form-container.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-group {
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        /* Styles responsives pour mobile et tablette */
+        @media (max-width: 768px) {
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn-group .btn {
+                width: 100%;
+                margin-bottom: 8px;
+                padding: 12px 15px;
+                font-size: 16px;
+                border-radius: 10px;
+            }
+            
+            .form-container {
+                padding: 15px;
+                margin-top: 10px;
+            }
+        }
+        
+        /* Styles spécifiques pour les tablettes */
+        @media (min-width: 576px) and (max-width: 768px) {
+            .btn-group {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .btn-group .btn {
+                margin-bottom: 0;
+            }
+        }
+        .btn-umed {
+            background-color: var(--umed-blue);
+            color: white !important;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-umed:hover, .btn-umed.active {
+            background-color: var(--umed-dark-blue);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        .btn-umed.active {
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .form-label {
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .required::after {
+            content: ' *';
+            color: red !important;
+            font-size: 16px;
+            font-weight: bold;
+            display: inline-block;
+            margin-left: 2px;
+        }
+        .form-control, .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .form-select[size] {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 2px solid var(--umed-blue);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .form-select option {
+            padding: 8px 10px;
+            cursor: pointer;
+        }
+
+        .form-select option:hover {
+            background-color: var(--umed-light-blue);
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--umed-blue);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+
+        /* Styles pour les cases à cocher */
+        .form-check-input {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #3498db;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .form-check-input:checked {
+            background-color: #3498db;
+            border-color: #3498db;
+        }
+        
+        /* Style pour les sections d'analyses */
+        .analysis-section {
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        .analysis-section h4, .analysis-section h5 {
+            color: var(--umed-dark-blue);
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        /* Style pour les options conditionnelles */
+        .conditional-options {
+            margin-left: 30px;
+            padding: 10px;
+            border-left: 3px solid var(--umed-blue);
+            display: none;
+        }
+        
+        /* Style pour le titre de page */
+        .page-title {
+            color: var(--umed-dark-blue);
+            text-align: center;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+        
+        /* Style pour les titres des sections - simplifié */
+        .accordion-button {
+            color: var(--umed-dark-blue);
+            font-weight: 600;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            font-size: 1.1rem;
+            padding: 15px 20px;
+            border-radius: 5px !important;
+            margin-bottom: 3px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background: linear-gradient(135deg, var(--umed-blue), var(--umed-dark-blue));
+            color: white;
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .accordion-button:hover {
+            background: linear-gradient(135deg, var(--umed-light-blue), #d6eaf8);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        
+        .accordion-button:not(.collapsed):hover {
+            background: linear-gradient(135deg, var(--umed-dark-blue), #1f618d);
+        }
+        
+        .accordion-item {
+            border: none;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .accordion-body {
+            padding: 30px;
+            background-color: white;
+        }
+        
+        .accordion-header {
+            margin-bottom: 0;
+        }
+        
+        /* Icônes directionnelles inspirées des select */
+        .accordion-button::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 10px solid currentColor;
+            background: none;
+            transition: transform 0.3s ease;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+        
+        .accordion-button:not(.collapsed)::after {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-button.collapsed::after {
+            transform: rotate(0deg);
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background: var(--umed-blue);
+            color: white;
+        }
+        
+        .accordion-button:hover {
+            background: var(--umed-light-blue);
+        }
+        
+        .accordion-button:not(.collapsed):hover {
+            background: var(--umed-dark-blue);
+        }
+        
+        .accordion-item {
+            border: 1px solid #dee2e6;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        
+        .accordion-body {
+            padding: 20px;
+            background-color: white;
+        }
+        
+        .accordion-header {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="LOGO UMED.jpg" alt="UMED Logo">
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1 class="page-title">Laboratoire d'Analyses Médicales</h1>
+        
+        <!-- Toutes les sections ensemble -->
+        <div class="container mt-4">
+            <div class="row">
+                <div class="col-12">
+                    <div class="accordion" id="mainAccordion">
+                            <!-- Section: Informations Patient -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingPatient">
+                                    <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePatient" aria-expanded="true" aria-controls="collapsePatient">
+                                        Informations Patient
+                                    </button>
+                                </h2>
+                                <div id="collapsePatient" class="accordion-collapse collapse show" aria-labelledby="headingPatient" data-bs-parent="#mainAccordion">
+                                    <div class="accordion-body">
+                                        <form>
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <label for="patient-name" class="form-label">Nom du patient</label>
+                                                    <input type="text" class="form-control" id="patient-name">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="patient-firstname" class="form-label">Prénom du patient</label>
+                                                    <input type="text" class="form-control" id="patient-firstname">
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label for="patient-age" class="form-label">Âge</label>
+                                                    <input type="number" class="form-control" id="patient-age" min="0" max="120">
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label for="patient-dob" class="form-label">Date de naissance</label>
+                                                    <input type="date" class="form-control" id="patient-dob">
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label for="patient-gender" class="form-label">Sexe</label>
+                                                    <select class="form-select" id="patient-gender">
+                                                        <option value="" selected disabled>Sélectionner</option>
+                                                        <option value="M">Masculin</option>
+                                                        <option value="F">Féminin</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <label for="patient-address" class="form-label">Adresse du patient</label>
+                                                    <textarea class="form-control" id="patient-address" rows="2" placeholder="Adresse complète"></textarea>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="prescripteur" class="form-label">Prescripteur</label>
+                                                    <input type="text" class="form-control" id="prescripteur" placeholder="Dr Nom du médecin">
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <label for="sample-date" class="form-label">Date du prélèvement</label>
+                                                    <input type="date" class="form-control" id="sample-date">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="sample-type" class="form-label">Type d'échantillon</label>
+                                                    <select class="form-select" id="sample-type">
+                                                        <option value="sang" selected>Sang</option>
+                                                        <option value="urine">Urine</option>
+                                                        <option value="selles">Selles</option>
+                                                        <option value="autre">Autre</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-12">
+                                                    <label for="patient-notes" class="form-label">Notes supplémentaires</label>
+                                                    <textarea class="form-control" id="patient-notes" rows="3"></textarea>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="d-flex justify-content-end">
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Section: Hématologie -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingHematologie">
+                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHematologie" aria-expanded="false" aria-controls="collapseHematologie">
+                                        Hématologie
+                                    </button>
+                                </h2>
+                                <div id="collapseHematologie" class="accordion-collapse collapse" aria-labelledby="headingHematologie" data-bs-parent="#mainAccordion">
+                                    <div class="accordion-body">
+                                        <form>
+                                            <div class="analysis-section">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-check mb-3">
+                                                            <input class="form-check-input" type="checkbox" id="nfs">
+                                                            <label class="form-check-label" for="nfs">NFS (Numération Formule Sanguine)</label>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label for="nfs-observations" class="form-label">Observations NFS</label>
+                                                            <input type="text" class="form-control" id="nfs-observations" placeholder="Observations pour NFS">
+                                                        </div>
+                                                        
+                                                        <div class="form-check mb-3">
+                                                            <input class="form-check-input" type="checkbox" id="vs">
+                                                            <label class="form-check-label" for="vs">VS (Vitesse de Sédimentation)</label>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label for="vs-observations" class="form-label">Observations VS</label>
+                                                            <input type="text" class="form-control" id="vs-observations" placeholder="Observations pour VS">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-check mb-3">
+                                                            <input class="form-check-input" type="checkbox" id="coagulation">
+                                                            <label class="form-check-label" for="coagulation">Bilan de Coagulation</label>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label for="coagulation-observations" class="form-label">Observations Coagulation</label>
+                                                            <input type="text" class="form-control" id="coagulation-observations" placeholder="Observations pour Coagulation">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                        <!-- Section: Parasitologie -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingParasitologie">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseParasitologie" aria-expanded="false" aria-controls="collapseParasitologie">
+                                    Parasitologie
+                                </button>
+                            </h2>
+                            <div id="collapseParasitologie" class="accordion-collapse collapse" aria-labelledby="headingParasitologie" data-bs-parent="#mainAccordion">
+                                <div class="accordion-body">
+                                    <form>
+                                        <div class="analysis-section">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <h5>Paludisme</h5>
+                                                    <div class="mb-3">
+                                                        <label for="palu-result" class="form-label">Résultat Paludisme</label>
+                                                        <select class="form-select" id="palu-result" onchange="toggleCommentaires('palu-result', 'palu-comments-container')">
+                                                            <option value="" selected disabled>Sélectionner</option>
+                                                            <option value="positif">Positif</option>
+                                                            <option value="negatif">Négatif</option>
+                                                        </select>
+                                                        <div id="palu-comments-container" class="mt-3" style="display: none;">
+                                                            <label for="palu-comments" class="form-label">Commentaires Paludisme</label>
+                                                            <textarea class="form-control" id="palu-comments" rows="2"></textarea>
+                                                        </div>
+                                                        <div class="mt-3">
+                                                            <label for="palu-image" class="form-label">Ajouter une image</label>
+                                                            <input type="file" class="form-control" id="palu-image" accept="image/*" onchange="previewImage('palu-image', 'palu-image-preview')">
+                                                            <div class="mt-2" id="palu-image-preview-container" style="display: none;">
+                                                                <img id="palu-image-preview" class="img-fluid img-thumbnail" style="max-height: 150px; cursor: pointer;" alt="Aperçu de l'image Paludisme" title="Cliquez pour agrandir l'image" onclick="showImageModal(this.src, 'Image Paludisme')">
+                                                                <p class="text-muted small mt-1"><i class="fas fa-search-plus"></i> Cliquez sur l'image pour l'agrandir</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Section: IMMUNO-HEMATOLOGIE -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingImmunoHematologie">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseImmunoHematologie" aria-expanded="false" aria-controls="collapseImmunoHematologie">
+                                    Immuno-Hématologie
+                                </button>
+                            </h2>
+                            <div id="collapseImmunoHematologie" class="accordion-collapse collapse" aria-labelledby="headingImmunoHematologie" data-bs-parent="#mainAccordion">
+                                <div class="accordion-body">
+                                    <form>
+                                        <div class="analysis-section">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <h5>Groupe Sanguin</h5>
+                                                    <div class="mb-3">
+                                                        <label for="groupe-sanguin-result" class="form-label">Résultat Groupe Sanguin</label>
+                                                        <select class="form-select" id="groupe-sanguin-result">
+                                                            <option value="" selected disabled>Sélectionner</option>
+                                                            <option value="A+">A+</option>
+                                                            <option value="A-">A-</option>
+                                                            <option value="B+">B+</option>
+                                                            <option value="B-">B-</option>
+                                                            <option value="AB+">AB+</option>
+                                                            <option value="AB-">AB-</option>
+                                                            <option value="O+">O+</option>
+                                                            <option value="O-">O-</option>
+                                                        </select>
+                                                        <div class="mt-3">
+                                                            <label for="groupe-sanguin-comments" class="form-label">Commentaires Groupe Sanguin</label>
+                                                            <textarea class="form-control" id="groupe-sanguin-comments" rows="2"></textarea>
+                                                        </div>
+                                                        <div class="mt-3">
+                                                            <label for="groupe-sanguin-image" class="form-label">Ajouter une image</label>
+                                                            <input type="file" class="form-control" id="groupe-sanguin-image" accept="image/*" onchange="previewImage('groupe-sanguin-image', 'groupe-sanguin-image-preview')">
+                                                            <div class="mt-2" id="groupe-sanguin-image-preview-container" style="display: none;">
+                                                                <img id="groupe-sanguin-image-preview" class="img-fluid img-thumbnail" style="max-height: 150px; cursor: pointer;" alt="Aperçu de l'image Groupe Sanguin" title="Cliquez pour agrandir l'image" onclick="showImageModal(this.src, 'Image Groupe Sanguin')">
+                                                                <p class="text-muted small mt-1"><i class="fas fa-search-plus"></i> Cliquez sur l'image pour l'agrandir</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sérologie Infectieuse -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingSerologieInfectieuse">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSerologieInfectieuse" aria-expanded="false" aria-controls="collapseSerologieInfectieuse">
+                                    Sérologie Infectieuse
+                                </button>
+                            </h2>
+                            <div id="collapseSerologieInfectieuse" class="accordion-collapse collapse" aria-labelledby="headingSerologieInfectieuse" data-bs-parent="#mainAccordion">
+                                <div class="accordion-body">
+                                    <form>
+                                        <div class="analysis-section">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <h5>HIV</h5>
+                                                    <div class="mb-3">
+                                                        <label for="hiv-result" class="form-label">Résultat HIV</label>
+                                                        <select class="form-select" id="hiv-result" onchange="toggleCommentaires('hiv-result', 'hiv-comments-container')">
+                                                            <option value="" selected disabled>Sélectionner</option>
+                                                            <option value="positif">Positif</option>
+                                                            <option value="negatif">Négatif</option>
+                                                            <option value="indetermine">Indéterminé</option>
+                                                        </select>
+                                                        <div id="hiv-comments-container" class="mt-3" style="display: none;">
+                                                            <label for="hiv-comments" class="form-label">Commentaires HIV</label>
+                                                            <textarea class="form-control" id="hiv-comments" rows="2"></textarea>
+                                                        </div>
+                                                        <div class="mt-3">
+                                                            <label for="hiv-image" class="form-label">Ajouter une image</label>
+                                                            <input type="file" class="form-control" id="hiv-image" accept="image/*" onchange="previewImage('hiv-image', 'hiv-image-preview')">
+                                                            <div class="mt-2" id="hiv-image-preview-container" style="display: none;">
+                                                                <img id="hiv-image-preview" class="img-fluid img-thumbnail" style="max-height: 150px; cursor: pointer;" alt="Aperçu de l'image HIV" title="Cliquez pour agrandir l'image" onclick="showImageModal(this.src, 'Image HIV')">
+                                                                <p class="text-muted small mt-1"><i class="fas fa-search-plus"></i> Cliquez sur l'image pour l'agrandir</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bilan sanguin -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingBilanSanguin">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBilanSanguin" aria-expanded="false" aria-controls="collapseBilanSanguin">
+                                    Bilan sanguin
+                                </button>
+                            </h2>
+                            <div id="collapseBilanSanguin" class="accordion-collapse collapse" aria-labelledby="headingBilanSanguin" data-bs-parent="#mainAccordion">
+                                <div class="accordion-body">
+                                    <form id="bilan-form" action="save_bilan.php" method="post" enctype="multipart/form-data">
+                                        <div class="card mb-4">
+                                            <div class="card-header bg-primary text-white">
+                                                <h5 class="mb-0">HÉMATOLOGIE</h5>
+                                                <small>Spectrophotométrie</small>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Paramètres</th>
+                                                                <th>Résultats</th>
+                                                                <th>Valeur de référence</th>
+                                                                <th>Antécédent</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>Leucocytes (<em>Globules blancs</em>)</td>
+                                                                <td>
+                                                                    <input type="number" step="0.01" class="form-control" id="leucocytes" name="leucocytes" onchange="validateValue(this, 4, 10)">
+                                                                </td>
+                                                                <td>(4 - 10 giga/L)</td>
+                                                                <td><input type="text" class="form-control" id="leucocytes-antecedent" name="leucocytes-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Erythrocytes (<em>Globules rouges</em>)</td>
+                                                                <td>
+                                                                    <input type="number" step="0.01" class="form-control" id="globules-rouges" name="globules-rouges" onchange="validateValue(this, 4.5, 6)">
+                                                                </td>
+                                                                <td>(4,5 - 6 téra/L)</td>
+                                                                <td><input type="text" class="form-control" id="globules-rouges-antecedent" name="globules-rouges-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Hémoglobine</td>
+                                                                <td>
+                                                                    <input type="number" step="0.1" class="form-control" id="hemoglobine" name="hemoglobine" onchange="validateValue(this, 12, 18)">
+                                                                </td>
+                                                                <td>(12 - 18 g/dL)</td>
+                                                                <td><input type="text" class="form-control" id="hemoglobine-antecedent" name="hemoglobine-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Hématocrite</td>
+                                                                <td>
+                                                                    <input type="number" step="0.1" class="form-control" id="hematocrite" name="hematocrite" onchange="validateValue(this, 40, 54)">
+                                                                </td>
+                                                                <td>(40 - 54 %)</td>
+                                                                <td><input type="text" class="form-control" id="hematocrite-antecedent" name="hematocrite-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>VGM</td>
+                                                                <td>
+                                                                    <input type="number" step="0.1" class="form-control" id="vgm" name="vgm" onchange="validateValue(this, 82, 98)">
+                                                                </td>
+                                                                <td>(82 - 98 fL)</td>
+                                                                <td><input type="text" class="form-control" id="vgm-antecedent" name="vgm-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>TCMH</td>
+                                                                <td>
+                                                                    <input type="number" step="0.1" class="form-control" id="tcmh" name="tcmh" onchange="validateValue(this, 27, 32)">
+                                                                </td>
+                                                                <td>(27 - 32 pg)</td>
+                                                                <td><input type="text" class="form-control" id="tcmh-antecedent" name="tcmh-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>CCMH</td>
+                                                                <td>
+                                                                    <input type="number" step="0.1" class="form-control" id="ccmh" name="ccmh" onchange="validateValue(this, 32, 36)">
+                                                                </td>
+                                                                <td>(32 - 36 g/dL)</td>
+                                                                <td><input type="text" class="form-control" id="ccmh-antecedent" name="ccmh-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Plaquettes</td>
+                                                                <td>
+                                                                    <input type="number" step="1" class="form-control" id="plaquettes" name="plaquettes" onchange="validateValue(this, 150, 400)">
+                                                                </td>
+                                                                <td>(150 - 400 giga/L)</td>
+                                                                <td><input type="text" class="form-control" id="plaquettes-antecedent" name="plaquettes-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Polynucléaires neutrophiles</td>
+                                                                <td>
+                                                                    <input type="number" step="1" class="form-control" id="pnn" name="pnn" onchange="validateValue(this, 1800, 7500)">
+                                                                </td>
+                                                                <td>(1800 - 7500)</td>
+                                                                <td><input type="text" class="form-control" id="pnn-antecedent" name="pnn-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Polynucléaires éosinophiles</td>
+                                                                <td>
+                                                                    <input type="number" step="1" class="form-control" id="pne" name="pne" onchange="validateValue(this, 40, 800)">
+                                                                </td>
+                                                                <td>(40 - 800)</td>
+                                                                <td><input type="text" class="form-control" id="pne-antecedent" name="pne-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Polynucléaires basophiles</td>
+                                                                <td>
+                                                                    <input type="number" step="1" class="form-control" id="pnb" name="pnb" onchange="validateValue(this, 0, 200)">
+                                                                </td>
+                                                                <td>(0 - 200)</td>
+                                                                <td><input type="text" class="form-control" id="pnb-antecedent" name="pnb-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Lymphocytes</td>
+                                                                <td>
+                                                                    <input type="number" step="1" class="form-control" id="lymphocytes" name="lymphocytes" onchange="validateValue(this, 1500, 4000)">
+                                                                </td>
+                                                                <td>(1500 - 4000)</td>
+                                                                <td><input type="text" class="form-control" id="lymphocytes-antecedent" name="lymphocytes-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Monocytes</td>
+                                                                <td>
+                                                                    <input type="number" step="1" class="form-control" id="monocytes" name="monocytes" onchange="validateValue(this, 200, 1000)">
+                                                                </td>
+                                                                <td>(200 - 1000)</td>
+                                                                <td><input type="text" class="form-control" id="monocytes-antecedent" name="monocytes-antecedent"></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="mt-3">
+                                                    <label for="hematologie-comments" class="form-label">Commentaires</label>
+                                                    <textarea class="form-control" id="hematologie-comments" name="hematologie-comments" rows="3"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Biochimie -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingBiochimie">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBiochimie" aria-expanded="false" aria-controls="collapseBiochimie">
+                                    Biochimie
+                                </button>
+                            </h2>
+                            <div id="collapseBiochimie" class="accordion-collapse collapse" aria-labelledby="headingBiochimie" data-bs-parent="#mainAccordion">
+                                <div class="accordion-body">
+                                    <form id="biochimie-form" action="save_biochimie.php" method="post" enctype="multipart/form-data">
+                                        <div class="card mb-4">
+                                            <div class="card-header bg-primary text-white">
+                                                <h5 class="mb-0">BIOCHIMIE</h5>
+                                                <small>Examen réalisé par la méthode de la spectrophotométrie</small>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Paramètres</th>
+                                                                <th>Résultats</th>
+                                                                <th>Valeur de référence</th>
+                                                                <th>Antécédent</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>Glycémie</td>
+                                                                <td>
+                                                                    <input type="number" step="0.01" class="form-control" id="glycemie-result" name="glycemie-result" onchange="validateValue(this, 0.7, 1.0)">
+                                                                </td>
+                                                                <td>(0.70 - 1.00 g/L ou 3.9 - 5.6 mmol/L)</td>
+                                                                <td><input type="text" class="form-control" id="glycemie-antecedent" name="glycemie-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Urée</td>
+                                                                <td>
+                                                                    <input type="number" step="0.01" class="form-control" id="uree-result" name="uree-result" onchange="validateValue(this, 0.15, 0.45)">
+                                                                </td>
+                                                                <td>(0.15 - 0.45 g/L)</td>
+                                                                <td><input type="text" class="form-control" id="uree-antecedent" name="uree-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Créatinine</td>
+                                                                <td>
+                                                                    <input type="number" step="0.01" class="form-control" id="creatinine-result" name="creatinine-result" onchange="validateValue(this, 5, 13)">
+                                                                </td>
+                                                                <td>(H: 7-13, F: 5-12 mg/L)</td>
+                                                                <td><input type="text" class="form-control" id="creatinine-antecedent" name="creatinine-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>ASAT</td>
+                                                                <td>
+                                                                    <input type="number" step="0.01" class="form-control" id="asat-result" name="asat-result" onchange="validateValue(this, 0, 45)">
+                                                                </td>
+                                                                <td>(H: <45, F: <35 UI/L)</td>
+                                                                <td><input type="text" class="form-control" id="asat-antecedent" name="asat-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>ALAT</td>
+                                                                <td>
+                                                                    <input type="number" step="0.01" class="form-control" id="alat-result" name="alat-result" onchange="validateValue(this, 0, 45)">
+                                                                </td>
+                                                                <td>(H: <45, F: <35 UI/L)</td>
+                                                                <td><input type="text" class="form-control" id="alat-antecedent" name="alat-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>GGT</td>
+                                                                <td>
+                                                                    <input type="number" step="0.01" class="form-control" id="ggt-result" name="ggt-result" onchange="validateValue(this, 0, 55)">
+                                                                </td>
+                                                                <td>(H: <55, F: <38 UI/L)</td>
+                                                                <td><input type="text" class="form-control" id="ggt-antecedent" name="ggt-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Cholestérol</td>
+                                                                <td>
+                                                                    <input type="number" step="0.01" class="form-control" id="cholesterol-result" name="cholesterol-result" onchange="validateValue(this, 0, 2.0)">
+                                                                </td>
+                                                                <td>(<2.0 g/L)</td>
+                                                                <td><input type="text" class="form-control" id="cholesterol-antecedent" name="cholesterol-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Triglycérides</td>
+                                                                <td>
+                                                                    <input type="number" step="0.01" class="form-control" id="triglycerides-result" name="triglycerides-result" onchange="validateValue(this, 0.4, 1.7)">
+                                                                </td>
+                                                                <td>(0.4 - 1.7 g/L)</td>
+                                                                <td><input type="text" class="form-control" id="triglycerides-antecedent" name="triglycerides-antecedent"></td>                                                            </tr>
+                                                            <tr>
+                                                                <td>HDL Cholestérol</td>
+                                                                <td>
+                                                                    <input type="number" step="0.01" class="form-control" id="hdl-result" name="hdl-result" onchange="validateValue(this, 0.6, 999)">
+                                                                </td>
+                                                                <td>(>0.60 g/L)</td>
+                                                                <td><input type="text" class="form-control" id="hdl-antecedent" name="hdl-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>LDL Cholestérol</td>
+                                                                <td>
+                                                                    <input type="number" step="0.01" class="form-control" id="ldl-result" name="ldl-result" onchange="validateValue(this, 0, 1.0)">
+                                                                </td>
+                                                                <td>(<1.0 g/L, Alerte: >1.6)</td>
+                                                                <td><input type="text" class="form-control" id="ldl-antecedent" name="ldl-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Acide Urique</td>
+                                                                <td>
+                                                                    <input type="number" step="0.1" class="form-control" id="acide-urique-result" name="acide-urique-result" onchange="validateValue(this, 25, 70)">
+                                                                </td>
+                                                                <td>(H: 30-70, F: 25-60 mg/L)</td>
+                                                                <td><input type="text" class="form-control" id="acide-urique-antecedent" name="acide-urique-antecedent"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>CRP</td>
+                                                                <td>
+                                                                    <input type="number" step="0.1" class="form-control" id="crp-result" name="crp-result" onchange="validateValue(this, 0, 5)">
+                                                                </td>
+                                                                <td>(<5 mg/L)</td>
+                                                                <td><input type="text" class="form-control" id="crp-antecedent" name="crp-antecedent"></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="mt-3">
+                                                    <label for="biochimie-comments" class="form-label">Commentaires</label>
+                                                    <textarea class="form-control" id="biochimie-comments" name="biochimie-comments" rows="3"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bouton Enregistrer final -->
+                        <div class="d-flex justify-content-center mt-4 mb-5">
+                            <button type="button" class="btn btn-umed btn-lg" id="saveAllButton">Enregistrer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour affichage des images -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="imageModalLabel">Aperçu de l'image</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="modalImage" class="img-fluid" style="max-width: 100%; max-height: 70vh;" alt="Image agrandie">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+                <script>
+                    // Fonction pour afficher l'image dans une modal
+                    function showImageModal(imageSrc, imageTitle) {
+                        const modalImage = document.getElementById('modalImage');
+                        const modalTitle = document.getElementById('imageModalLabel');
+                        
+                        modalImage.src = imageSrc;
+                        modalTitle.textContent = imageTitle;
+                        
+                        const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+                        imageModal.show();
+                    }
+
+                    // Fonction pour prévisualiser l'image
+                    function previewImage(inputId, previewId) {
+                        const input = document.getElementById(inputId);
+                        const preview = document.getElementById(previewId);
+                        const container = document.getElementById(previewId + '-container');
+                        
+                        if (input.files && input.files[0]) {
+                            const reader = new FileReader();
+                            
+                            reader.onload = function(e) {
+                                preview.src = e.target.result;
+                                container.style.display = 'block';
+                            }
+                            
+                            reader.readAsDataURL(input.files[0]);
+                        } else {
+                            // Réinitialiser l'aperçu si aucun fichier n'est sélectionné
+                            if (container) {
+                                container.style.display = 'none';
+                            }
+                        }
+                    }
+                    
+                    // Fonction pour afficher/masquer les commentaires
+                    function toggleCommentaires(selectId, containerId) {
+                        const select = document.getElementById(selectId);
+                        const container = document.getElementById(containerId);
+                        
+                        if (select.value === 'positif' || select.value === 'indetermine') {
+                            container.style.display = 'block';
+                        } else {
+                            container.style.display = 'none';
+                        }
+                    }
+                    
+                    // Fonction pour valider les valeurs numériques
+                    function validateValue(input, min, max) {
+                        const value = parseFloat(input.value);
+                        if (value < min || value > max) {
+                            input.style.backgroundColor = '#ffdddd';
+                        } else {
+                            input.style.backgroundColor = '';
+                        }
+                    }
+                    
+                    // Fonction pour collecter toutes les données du formulaire
+                    function collectFormData() {
+                        const formData = {
+                            // Informations patient
+                            nom: document.getElementById('patient-name').value,
+                            prenom: document.getElementById('patient-firstname').value,
+                            age: document.getElementById('patient-age').value,
+                            dateNaissance: document.getElementById('patient-dob').value,
+                            sexe: document.getElementById('patient-gender').value,
+                            adresse: document.getElementById('patient-address').value,
+                            prescripteur: document.getElementById('prescripteur').value,
+                            datePrelevement: document.getElementById('sample-date').value,
+                            typeEchantillon: document.getElementById('sample-type').value,
+                            notesSupplementaires: document.getElementById('patient-notes').value,
+                            
+                            // Hématologie - Analyses demandées
+                            nfs: document.getElementById('nfs').checked,
+                            nfsObservations: document.getElementById('nfs-observations').value,
+                            vs: document.getElementById('vs').checked,
+                            vsObservations: document.getElementById('vs-observations').value,
+                            coagulation: document.getElementById('coagulation').checked,
+                            coagulationObservations: document.getElementById('coagulation-observations').value,
+                            
+                            // Hématologie - Résultats (compatibles avec le rapport)
+                            leucocytes: document.getElementById('leucocytes').value,
+                            leucocytesAntecedent: document.getElementById('leucocytes-antecedent').value,
+                            globulesRouges: document.getElementById('globules-rouges').value,
+                            globulesRougesAntecedent: document.getElementById('globules-rouges-antecedent').value,
+                            hemoglobine: document.getElementById('hemoglobine').value,
+                            hemoglobineAntecedent: document.getElementById('hemoglobine-antecedent').value,
+                            hematocrite: document.getElementById('hematocrite').value,
+                            hematocriteAntecedent: document.getElementById('hematocrite-antecedent').value,
+                            vgm: document.getElementById('vgm').value,
+                            vgmAntecedent: document.getElementById('vgm-antecedent').value,
+                            tcmh: document.getElementById('tcmh').value,
+                            tcmhAntecedent: document.getElementById('tcmh-antecedent').value,
+                            ccmh: document.getElementById('ccmh').value,
+                            ccmhAntecedent: document.getElementById('ccmh-antecedent').value,
+                            plaquettes: document.getElementById('plaquettes').value,
+                            plaquettesAntecedent: document.getElementById('plaquettes-antecedent').value,
+                            pnn: document.getElementById('pnn').value,
+                            pnnAntecedent: document.getElementById('pnn-antecedent').value,
+                            pne: document.getElementById('pne').value,
+                            pneAntecedent: document.getElementById('pne-antecedent').value,
+                            pnb: document.getElementById('pnb').value,
+                            pnbAntecedent: document.getElementById('pnb-antecedent').value,
+                            lymphocytes: document.getElementById('lymphocytes').value,
+                            lymphocytesAntecedent: document.getElementById('lymphocytes-antecedent').value,
+                            monocytes: document.getElementById('monocytes').value,
+                            monocytesAntecedent: document.getElementById('monocytes-antecedent').value,
+                            hematologieComments: document.getElementById('hematologie-comments').value,
+                            
+                            // Parasitologie - Paludisme
+                            paluResult: document.getElementById('palu-result').value,
+                            paluComments: document.getElementById('palu-comments').value,
+                            
+                            // Immuno-Hématologie - Groupe Sanguin
+                            groupeSanguinResult: document.getElementById('groupe-sanguin-result').value,
+                            groupeSanguinComments: document.getElementById('groupe-sanguin-comments').value,
+                            
+                            // Sérologie Infectieuse - HIV
+                            hivResult: document.getElementById('hiv-result').value,
+                            hivComments: document.getElementById('hiv-comments').value,
+                            
+                            // Bilan Sanguin
+                            glycemieResult: document.getElementById('glycemie-result').value,
+                            glycemieAntecedent: document.getElementById('glycemie-antecedent').value,
+                            ureeResult: document.getElementById('uree-result').value,
+                            ureeAntecedent: document.getElementById('uree-antecedent').value,
+                            creatinineResult: document.getElementById('creatinine-result').value,
+                            creatinineAntecedent: document.getElementById('creatinine-antecedent').value,
+                            asatResult: document.getElementById('asat-result').value,
+                            asatAntecedent: document.getElementById('asat-antecedent').value,
+                            alatResult: document.getElementById('alat-result').value,
+                            alatAntecedent: document.getElementById('alat-antecedent').value,
+                            ggtResult: document.getElementById('ggt-result').value,
+                            ggtAntecedent: document.getElementById('ggt-antecedent').value,
+                            cholesterolResult: document.getElementById('cholesterol-result').value,
+                            cholesterolAntecedent: document.getElementById('cholesterol-antecedent').value,
+                            triglyceridesResult: document.getElementById('triglycerides-result').value,
+                            triglyceridesAntecedent: document.getElementById('triglycerides-antecedent').value,
+                            hdlResult: document.getElementById('hdl-result').value,
+                            hdlAntecedent: document.getElementById('hdl-antecedent').value,
+                            ldlResult: document.getElementById('ldl-result').value,
+                            ldlAntecedent: document.getElementById('ldl-antecedent').value,
+                            acideUriqueResult: document.getElementById('acide-urique-result').value,
+                            acideUriqueAntecedent: document.getElementById('acide-urique-antecedent').value,
+                            crpResult: document.getElementById('crp-result').value,
+                            crpAntecedent: document.getElementById('crp-antecedent').value,
+                            biochimieComments: document.getElementById('biochimie-comments').value
+                        };
+                        
+                        // Récupérer les images (si disponibles)
+                        const paluImagePreview = document.getElementById('palu-image-preview');
+                        if (paluImagePreview.src && paluImagePreview.src !== window.location.href) {
+                            formData.paluImage = paluImagePreview.src;
+                        }
+                        
+                        const groupeSanguinImagePreview = document.getElementById('groupe-sanguin-image-preview');
+                        if (groupeSanguinImagePreview.src && groupeSanguinImagePreview.src !== window.location.href) {
+                            formData.groupeSanguinImage = groupeSanguinImagePreview.src;
+                        }
+                        
+                        const hivImagePreview = document.getElementById('hiv-image-preview');
+                        if (hivImagePreview.src && hivImagePreview.src !== window.location.href) {
+                            formData.hivImage = hivImagePreview.src;
+                        }
+                        
+                        return formData;
+                    }
+                    
+                    // Initialiser le bouton d'enregistrement
+                    document.addEventListener('DOMContentLoaded', function() {
+                        const saveButton = document.getElementById('saveAllButton');
+                        if (saveButton) {
+                            console.log('Bouton Enregistrer trouvé et configuré');
+                            saveButton.addEventListener('click', function() {
+                                console.log('Bouton Enregistrer cliqué');
+                                // Collecter les données
+                                const formData = collectFormData();
+                                console.log('Données collectées:', formData);
+                                // Sauvegarder les données dans le localStorage
+                                localStorage.setItem('formData', JSON.stringify(formData));
+                                console.log('Données sauvegardées dans localStorage');
+                                // Rediriger vers la page de rapport
+                                console.log('Redirection vers rapport.html');
+                                window.location.href = 'rapport.html';
+                            });
+                        } else {
+                            console.error('Bouton Enregistrer non trouvé !');
+                        }
+                    });
+                </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
